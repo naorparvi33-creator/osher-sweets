@@ -1,0 +1,17 @@
+{
+  "name": "מתוקים של אושר",
+  "short_name": "מתוקים של אושר",
+  "description": "קונדיטוריה ביתית בעבודת יד: עוגות מעוצבות, מארזים וקינוחים. כשר, איסוף מראשון לציון מזרח.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FCF3F2",
+  "theme_color": "#FCF3F2",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -10,9 +10,9 @@
 <meta property="og:description" content="עוגות מעוצבות, מארזים וקינוחים בעבודת יד · כשר · איסוף מראשון לציון מזרח · הזמנה בווטסאפ">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<!-- אחרי העלאה לאינטרנט: להחליף לכתובת מלאה, למשל https://www.example.co.il/og-image.jpg -->
-<link rel="modulepreload" href="patisserie.min.js?v=1796535499">
-<meta property="og:image" content="https://osher-sweets.vercel.app/og-image.jpg">
+<link rel="modulepreload" href="patisserie.min.js?v=1796536177">
+<link rel="modulepreload" href="shared-GHODGWDK.js">
+<meta property="og:image" content="https://osher-sweets.vercel.app/og-image.jpg?v=2">
 <meta property="og:url" content="https://osher-sweets.vercel.app/">
 <link rel="canonical" href="https://osher-sweets.vercel.app/">
 <meta property="og:image:width" content="1200">
@@ -20,6 +20,14 @@
 <meta property="og:image:alt" content="מתוקים של אושר - עוגות מעוצבות בעבודת יד">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FCF3F2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<meta name="apple-mobile-web-app-title" content="מתוקים של אושר">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:site_name" content="מתוקים של אושר">
+<meta property="og:image:type" content="image/jpeg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23FBEDEE' stroke='%23B8935A' stroke-width='2'/%3E%3Cpath d='M18 34l3 17c4 2 18 2 22 0l3-17z' fill='%23E8A6B4' stroke='%237B2D42' stroke-width='2'/%3E%3Cpath d='M16 34c-4 0-4-6 0-7-1-5 4-7 6-4 1-6 5-8 9-6 1-4 7-4 8 0 4-1 6 3 4 6 4 0 5 4 3 6 2 3-1 5-3 5z' fill='%23FFF8F2' stroke='%237B2D42' stroke-width='2'/%3E%3Ccircle cx='32' cy='14' r='4.5' fill='%23C21E3A'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"מתוקים של אושר","description":"קונדיטוריה ביתית בעבודת יד: עוגות מעוצבות, עוגות גן, מארזי פחזניות וקינוחים. הזמנה בווטסאפ.","telephone":"+972-52-230-5681","priceRange":"₪₪","servesCuisine":"קינוחים ועוגות","address":{"@type":"PostalAddress","addressLocality":"ראשון לציון","addressRegion":"מזרח העיר","addressCountry":"IL"},"areaServed":"ראשון לציון והסביבה","image":"og-image.jpg"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1141,7 +1149,7 @@ function openModal(id){
   $("#mArt").classList.toggle("photo",!!gal);
   $("#mArt").innerHTML=gal?`<img id="mMain" src="${gal[0]}" alt="${cur.name}">${gal.length>1?`<div class="thumbs">${gal.map((g,i)=>`<button type="button" class="${i?"":"on"}" data-g="${g}"><img src="${thumb(g)}" alt=""></button>`).join("")}</div>`:""}`:imgOf(cur);
   $("#mOptWrap").style.display=cur.options?"":"none";
-  if(cur.options){$("#mOptLbl").textContent=cur.options.label;$("#mOpts").innerHTML=cur.options.choices.map(c=>`<button type="button" class="chip">${c}</button>`).join("")} $("#mName").textContent=cur.name;
+  if(!cur.options)$("#mOpts").innerHTML="";if(cur.options){$("#mOptLbl").textContent=cur.options.label;$("#mOpts").innerHTML=cur.options.choices.map(c=>`<button type="button" class="chip">${c}</button>`).join("")} $("#mName").textContent=cur.name;
   $("#mPrice").textContent=priceText(cur)+(cur.unit?" "+cur.unit:""); $("#mDesc").textContent=cur.desc+(cur.meta&&!cur.options?" · "+cur.meta:"");
   $("#qVal").textContent=1; $("#mDed").value=""; $("#mNotes").value=""; $("#mDate").value="";
   $("#mDedWrap").style.display=cur.dedication?"":"none";
@@ -1160,10 +1168,10 @@ $("#mShare").onclick=async()=>{const url=location.origin+location.pathname+"#p="
 $("#mOpts").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c)c.classList.toggle("on")});
 $("#qMinus").onclick=()=>{qty=Math.max(1,qty-1);$("#qVal").textContent=qty};
 $("#qPlus").onclick=()=>{qty++;$("#qVal").textContent=qty};
-function itemFromModal(){return{id:cur.id,qty,opts:$$("#mOpts .chip.on").map(c=>c.textContent).join(", "),date:$("#mDate").value,ded:$("#mDed").value.trim(),notes:$("#mNotes").value.trim()}}
+function itemFromModal(){return{id:cur.id,qty,opts:cur.options?$$("#mOpts .chip.on").map(c=>c.textContent).join(", "):"",date:$("#mDate").value,ded:$("#mDed").value.trim(),notes:$("#mNotes").value.trim()}}
 function itemLines(it){
   const p=PRODUCTS.find(x=>x.id===it.id); const L=[`• *${p.name}* × ${it.qty}  (${priceText(p)}${p.unit?" "+p.unit:""})`];
-  if(it.opts)L.push(`   🎨 טעמים: ${it.opts}`); if(it.date)L.push(`   📅 לתאריך: ${fmtDate(it.date)}`); if(it.ded)L.push(`   ✍️ כיתוב: ${it.ded}`); if(it.notes)L.push(`   📝 ${it.notes}`); return L.join("\n");
+  if(it.opts)L.push(`   🎨 ${(p.options&&p.options.label||"בחירה").replace(/\s*\(.*\)/,"")}: ${it.opts}`); if(it.date)L.push(`   📅 לתאריך: ${fmtDate(it.date)}`); if(it.ded)L.push(`   ✍️ כיתוב: ${it.ded}`); if(it.notes)L.push(`   📝 ${it.notes}`); return L.join("\n");
 }
 function send(text){window.open(waLink(text),"_blank","noopener")}
 $("#mSend").onclick=()=>{
@@ -1173,11 +1181,12 @@ $("#mSend").onclick=()=>{
 $("#mAdd").onclick=()=>{if(!cur||!$("#modal").classList.contains("on"))return;store.set("osh_name",$("#mCust").value.trim());const it=itemFromModal(),same=cart.find(c=>c.id===it.id&&c.opts===it.opts&&c.date===it.date&&c.ded===it.ded&&c.notes===it.notes);if(same)same.qty+=it.qty;else cart.push(it);saveCart();closeAll();toast(`${cur.name} נוסף לסל ✓`)};
 
 /* --- cart --- */
+const escH=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 let cart=store.get("osh_cart",[]).filter(it=>PRODUCTS.some(p=>p.id===it.id));
 function saveCart(){store.set("osh_cart",cart);renderCart()}
 function renderCart(){
   const c=$("#cartCount"); const n=cart.reduce((s,i)=>s+i.qty,0); c.textContent=n; c.classList.toggle("on",n>0);const bb=$("#bbCount");if(bb){bb.textContent=n;bb.classList.toggle("on",n>0);}
-  $("#cartList").innerHTML=cart.length?cart.map((it,i)=>{const p=PRODUCTS.find(x=>x.id===it.id);return`<div class="ci"><div class="th">${imgOf(p)}</div><div><h5>${p.name}</h5><small>${priceText(p)}${p.unit?" "+p.unit:""}</small><div class="cq"><button type="button" data-cq="${i}" data-d="-1" aria-label="להוריד אחד">−</button><span>${it.qty}</span><button type="button" data-cq="${i}" data-d="1" aria-label="להוסיף אחד">+</button></div>${p.price&&it.qty>1?`<div class="sub">סה״כ: ${ils(p.price*it.qty)}</div>`:""}${it.opts?`<small>טעמים: ${it.opts}</small>`:""}${it.date?`<small>לתאריך: ${fmtDate(it.date)}</small>`:""}${it.ded?`<small>כיתוב: ${it.ded}</small>`:""}${it.notes?`<small>${it.notes}</small>`:""}</div><button class="rm" data-rm="${i}">הסרה</button></div>`}).join(""):`<p style="color:var(--muted);text-align:center;padding:40px 0">הסל עדיין ריק.<br>בחרו משהו מתוק מהקטלוג 🍰</p>`;
+  $("#cartList").innerHTML=cart.length?cart.map((it,i)=>{const p=PRODUCTS.find(x=>x.id===it.id);return`<div class="ci"><div class="th">${imgOf(p)}</div><div><h5>${p.name}</h5><small>${priceText(p)}${p.unit?" "+p.unit:""}</small><div class="cq"><button type="button" data-cq="${i}" data-d="-1" aria-label="להוריד אחד">−</button><span>${it.qty}</span><button type="button" data-cq="${i}" data-d="1" aria-label="להוסיף אחד">+</button></div>${p.price&&it.qty>1?`<div class="sub">סה״כ: ${ils(p.price*it.qty)}</div>`:""}${it.opts?`<small>${(p.options&&p.options.label||"בחירה").replace(/\s*\(.*\)/,"")}: ${it.opts}</small>`:""}${it.date?`<small>לתאריך: ${fmtDate(it.date)}</small>`:""}${it.ded?`<small>כיתוב: ${escH(it.ded)}</small>`:""}${it.notes?`<small>${escH(it.notes)}</small>`:""}</div><button class="rm" data-rm="${i}">הסרה</button></div>`}).join(""):`<p style="color:var(--muted);text-align:center;padding:40px 0">הסל עדיין ריק.<br>בחרו משהו מתוק מהקטלוג 🍰</p>`;
   const tot=cart.reduce((s,it)=>s+(PRODUCTS.find(x=>x.id===it.id).price||0)*it.qty,0);
   const noPrice=cart.some(it=>!PRODUCTS.find(y=>y.id===it.id).price), from=cart.some(it=>PRODUCTS.find(y=>y.id===it.id).from);
   $("#cartTotal").textContent=!cart.length?ils(0):!tot?"מחיר לפי הזמנה":(from||noPrice?"החל מ־":"")+ils(tot)+(noPrice?" + מוצרים במחיר לפי הזמנה":"");
@@ -1258,7 +1267,7 @@ renderCatalog();renderCart();drawB();
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.min.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script>/* בלי WebGL: לא מציגים את הקונדיטוריה */(function(){try{var c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl")))throw 0}catch(e){var s=document.getElementById("shop");s&&s.remove();document.querySelectorAll("[data-shop]").forEach(function(b){b.remove()})}})();</script>
-<script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.min.js?v=1796535499");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
-<script type="module" src="patisserie.min.js?v=1796535499"></script>
+<script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.min.js?v=1796536177");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
+<script type="module" src="patisserie.min.js?v=1796536177"></script>
 </body>
 </html>
