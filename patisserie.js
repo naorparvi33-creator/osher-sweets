@@ -33,13 +33,13 @@ let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
 } catch (e) { window.OSH_SHOP_FAIL?.(); throw e; }
-let PR = Math.min(devicePixelRatio, mobile ? 1.6 : 1.75); renderer.setPixelRatio(PR);
+let PR = Math.min(devicePixelRatio, mobile ? 1.4 : 1.75); renderer.setPixelRatio(PR);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = .85;
 renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; // the shop doesn't move: bake shadows, refresh only when needed
 const refreshShadows = () => { renderer.shadowMap.needsUpdate = true; };
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = mobile ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 host.appendChild(renderer.domElement);
 const ANISO = renderer.capabilities.getMaxAnisotropy();
 RectAreaLightUniformsLib.init();
@@ -65,7 +65,14 @@ function canvasTex(w, h, draw, o = {}) {
   if (o.repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(o.repeat[0], o.repeat[1]); }
   return t;
 }
-const M = (o) => new THREE.MeshPhysicalMaterial(o);
+// phones: the standard material compiles several times faster and draws cheaper; sheen/clearcoat are the only things lost
+const PHYS_ONLY = ["clearcoat", "clearcoatRoughness", "ior", "sheen", "sheenColor", "sheenRoughness", "specularIntensity", "transmission"];
+const M = (o) => {
+  // the vitrine glass needs specularIntensity (dimmer reflections), otherwise it turns into white haze: keep it physical
+  if (!mobile || o.specularIntensity !== undefined) return new THREE.MeshPhysicalMaterial(o);
+  const s = { ...o }; PHYS_ONLY.forEach(k => delete s[k]);
+  return new THREE.MeshStandardMaterial(s);
+};
 const _memo = new Map();
 const memo = (k, fn) => { if (!_memo.has(k)) _memo.set(k, fn()); return _memo.get(k); };
 function add(parent, geo, mat, x = 0, y = 0, z = 0, o = {}) {
@@ -1084,7 +1091,7 @@ function pendant(z, mode) {
   add(g, memo("bulb", () => new THREE.SphereGeometry(.055, 20, 14)), mat.bulb, 0, -.83, 0, { cast: false });
   if (mode) {
     const s = new THREE.SpotLight(0xffd9ac, 30, 8, 1.05, .75, 2); s.position.set(0, -.84, 0); s.target.position.set(0, -3, 0); g.add(s, s.target);
-    if (mode === 2) { s.castShadow = true; s.shadow.mapSize.setScalar(1024); s.shadow.bias = -.0004; s.shadow.normalBias = .02; s.shadow.radius = 4; }
+    if (mode === 2) { s.castShadow = true; s.shadow.mapSize.setScalar(mobile ? 512 : 1024); s.shadow.bias = -.0004; s.shadow.normalBias = .02; s.shadow.radius = 4; }
   }
   world.add(g);
 }
@@ -1558,7 +1565,7 @@ buildRoom();
 scene.add(new THREE.HemisphereLight(0xe8eef8, 0xd9c6bd, .55));
 { // the sun, shining in through the big window: real light patches with mullion shadows on the floor
   const sun = new THREE.DirectionalLight(0xfff0d8, 3.8); sun.target.position.set(-.3, 0, 4.4); sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 12);
-  sun.castShadow = true; sun.shadow.mapSize.setScalar(2048); const c = sun.shadow.camera; c.left = -6; c.right = 6; c.top = 6; c.bottom = -6; c.near = 1; c.far = 26; sun.shadow.bias = -.0005; sun.shadow.normalBias = .03; sun.shadow.radius = 3;
+  sun.castShadow = true; sun.shadow.mapSize.setScalar(mobile ? 1024 : 2048); const c = sun.shadow.camera; c.left = -6; c.right = 6; c.top = 6; c.bottom = -6; c.near = 1; c.far = 26; sun.shadow.bias = -.0005; sun.shadow.normalBias = .03; sun.shadow.radius = 3;
   world.add(sun, sun.target);
 }
 vitrine();
@@ -1632,7 +1639,7 @@ function optimize() {
 }
 function bakeEnv() {
   const bg = scene.background; world.position.set(0, -1.5, 1.5);
-  scene.environment = null;
+  // keep scene.environment while baking: the bake then reuses the shaders compiled above instead of compiling a second set
   const hid = pickables.filter(o => o.visible); hid.forEach(o => o.visible = false); // products are tiny in the reflections: skip them, bake 3× faster
   const rt = pmrem.fromScene(scene, .02, .05, 30);
   hid.forEach(o => o.visible = true);
@@ -1655,6 +1662,7 @@ const grain = new ShaderPass({
   fragmentShader: "uniform sampler2D tDiffuse; uniform float t; varying vec2 vUv; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + t) * 43758.5453); } void main(){ vec4 c = texture2D(tDiffuse, vUv); float n = h(vUv * 913.0) - .5; c.rgb += n * .022; vec2 d = vUv - .5; c.rgb *= 1.0 - dot(d, d) * .42; gl_FragColor = c; }"
 });
 composer.addPass(grain);
+if (mobile) { smaa.enabled = false; grain.enabled = false; } // phones: MSAA alone is enough; two fewer full-screen passes per frame
 
 function resize() {
   const w = shop.clientWidth || innerWidth, h = shop.clientHeight || innerHeight;
@@ -1879,7 +1887,9 @@ async function start() {
   contactShadows();
   loadBar.style.transform = "scaleX(.8)"; await tick();
   optimize(); tuneMaterials(); lap("optimize");
-  try { await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 2500))]); } catch (e) { renderer.compile(scene, camera); }
+  renderer.setRenderTarget(rt); // the shop is always drawn through the composer: compile exactly those shader variants (not the on-screen ones)
+  try { await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 4000))]); } catch (e) { renderer.compile(scene, camera); }
+  renderer.setRenderTarget(null);
   lap("compile"); bakeEnv(); tuneMaterials(); refreshShadows(); lap("env");
   loadBar.style.transform = "scaleX(1)";
   built = true; window.__shopBuildMs = Math.round(performance.now() - t0);
