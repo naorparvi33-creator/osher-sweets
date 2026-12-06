@@ -1138,7 +1138,7 @@ function vitrine() {
   add(g, BOX(.006, .004, L - .1), memo("ledDim", () => new THREE.MeshBasicMaterial({ color: 0x9c8f80 })), xb + .41, shelfY - .01, zc, { cast: false });
   // contents on the deck: [builder, id, z]
   const deckY = top + .02, cx = xb + .48;
-  const items = [[chocTray, "p1", 1.55], [vintageCake, "vintage22", .7], [heartCake, "heart", -.25], [() => frenoy(true), "frenoy", -1.2], [bakedCheeseCake, "bakedCheese", -2.1], [cheeseBar, "p2", -2.95]];
+  const items = [[themeCakeModel, "themeCake", 1.55], [boxDesignedModel, "boxDesigned", .65], [heartCake, "heart", -.3], [() => frenoy(true), "frenoy", -1.2], [boxBirthdayModel, "boxBirthday", -2.08], [cookiesTray, "cookies", -2.95]];
   items.forEach(([fn, id, z]) => { const o = fn(); o.position.set(cx, deckY, z); o.rotation.y = Math.PI / 2 - .25; g.add(o); register(o, id); const p = P(id); if (p) { const t = tentCard(p); t.position.set(xf - .14, deckY, z); t.rotation.y = Math.PI / 2; g.add(t); } });
   // mid shelf: dessert cups and macarons
   [[() => muffinBox(3, 4), "c1", 1.5], [() => cupsTray(9), "p10", .95], [miniMuffins, "c2", .42], [muffinTray, "c3", -.15], [bruleeBox, "brulee", -.75], [browniesBox, "brownies", -1.35], [malabiBox, "malabi", -1.95], [donutsBox, "donuts16", -2.65]]
@@ -1344,24 +1344,58 @@ function backWall() {
   return g;
 }
 
-/* ---------- left wall: display shelves above the vitrine with the products that had no 3D model ---------- */
+/* ---------- left wall: framed decorative prints (brand art, not products — nothing to click) ---------- */
 function frames() {
-  const list = [[themeCakeModel, "themeCake", 1.25], [boxDesignedModel, "boxDesigned", .05], [boxBirthdayModel, "boxBirthday", -1.15], [cookiesTray, "cookies", -2.3]];
-  list.forEach(([fn, id, z]) => {
-    const p = P(id); if (!p) return;
-    const g = new THREE.Group(); g.position.set(X0, 1.62, z); world.add(g);
-    add(g, BOX(.4, .035, .62), mat.walnut, .2, 0, 0);
-    add(g, BOX(.006, .012, .62), mat.brass, .4, -.004, 0, { cast: false });
-    [-.24, .24].forEach(dz => add(g, BOX(.02, .14, .02), mat.brass, .02, -.08, dz));
-    const o = fn(); register(o, id);
-    if (id === "themeCake") { o.position.set(.2, .018, 0); o.rotation.y = Math.PI / 2; o.scale.setScalar(1.15); g.add(o); }
-    else { // tilted on a walnut easel so the whole box faces the room (like a bakery display tray)
-      const tilt = new THREE.Group(); tilt.position.set(.05, .3, 0); tilt.rotation.z = -.85; g.add(tilt);
-      add(tilt, BOX(.36, .012, .5), mat.walnut, .16, -.008, 0);
-      o.rotation.y = Math.PI / 2; o.position.set(.16, 0, 0); tilt.add(o);
-      add(g, BOX(.02, .03, .5), mat.brass, .3, .03, 0); // lip that "holds" the tray
+  const ART = [
+    (x, w, h) => { // cake stand with a dome
+      x.strokeStyle = "#7B2D42"; x.lineWidth = 7; x.lineCap = "round";
+      x.beginPath(); x.moveTo(w / 2 - 170, 560); x.lineTo(w / 2 + 170, 560); x.stroke();
+      x.beginPath(); x.moveTo(w / 2, 560); x.lineTo(w / 2, 650); x.moveTo(w / 2 - 70, 650); x.lineTo(w / 2 + 70, 650); x.stroke();
+      x.beginPath(); x.rect(w / 2 - 110, 460, 220, 100); x.stroke(); x.beginPath(); x.moveTo(w / 2 - 110, 500); x.bezierCurveTo(w / 2 - 50, 520, w / 2 + 50, 480, w / 2 + 110, 500); x.stroke();
+      x.strokeStyle = "#b8924f"; x.lineWidth = 5; x.beginPath(); x.arc(w / 2, 560, 190, Math.PI, 0); x.stroke(); x.beginPath(); x.arc(w / 2, 362, 16, 0, TAU); x.stroke();
+      return ["Pâtisserie", "maison"];
+    },
+    (x, w, h) => { // whisk
+      x.strokeStyle = "#7B2D42"; x.lineWidth = 6; x.lineCap = "round";
+      for (let i = -3; i <= 3; i++) { x.beginPath(); x.moveTo(w / 2, 600); x.bezierCurveTo(w / 2 + i * 38, 520, w / 2 + i * 30, 330, w / 2, 300); x.stroke(); }
+      x.strokeStyle = "#b8924f"; x.lineWidth = 16; x.beginPath(); x.moveTo(w / 2, 600); x.lineTo(w / 2, 690); x.stroke();
+      return ["Fait main", "avec amour"];
+    },
+    (x, w, h) => { // logo ring + cupcake outline
+      x.strokeStyle = "#b8924f"; x.lineWidth = 5; x.beginPath(); x.arc(w / 2, 480, 190, 0, TAU); x.stroke(); x.lineWidth = 2; x.beginPath(); x.arc(w / 2, 480, 172, 0, TAU); x.stroke();
+      x.strokeStyle = "#7B2D42"; x.lineWidth = 7; x.lineJoin = "round";
+      x.beginPath(); x.moveTo(w / 2 - 80, 500); x.lineTo(w / 2 - 55, 600); x.lineTo(w / 2 + 55, 600); x.lineTo(w / 2 + 80, 500); x.closePath(); x.stroke();
+      x.beginPath(); x.moveTo(w / 2 - 95, 500); x.bezierCurveTo(w / 2 - 120, 430, w / 2 - 40, 400, w / 2 - 20, 410); x.bezierCurveTo(w / 2 - 10, 350, w / 2 + 70, 360, w / 2 + 60, 420); x.bezierCurveTo(w / 2 + 120, 420, w / 2 + 120, 490, w / 2 + 95, 500); x.closePath(); x.stroke();
+      x.fillStyle = "#7B2D42"; x.beginPath(); x.arc(w / 2 + 10, 360, 14, 0, TAU); x.fill();
+      return ["מתוקים של אושר", "עוגות · קאפקייקס · עיצובים"];
+    },
+    (x, w, h) => { // rolling pin + wheat sprig
+      x.strokeStyle = "#7B2D42"; x.lineWidth = 7; x.lineCap = "round";
+      x.beginPath(); x.rect(w / 2 - 150, 470, 300, 70); x.stroke(); x.beginPath(); x.moveTo(w / 2 - 150, 505); x.lineTo(w / 2 - 230, 505); x.moveTo(w / 2 + 150, 505); x.lineTo(w / 2 + 230, 505); x.stroke();
+      x.strokeStyle = "#b8924f"; x.lineWidth = 5; x.beginPath(); x.moveTo(w / 2, 650); x.lineTo(w / 2, 600); x.stroke();
+      for (let i = 0; i < 4; i++) [-1, 1].forEach(s => { x.beginPath(); x.ellipse(w / 2 + s * 16, 640 - i * 14 + 30, 7, 16, s * .5, 0, TAU); x.stroke(); });
+      return ["נאפה טרי", "לפי הזמנה"];
     }
-    const t = tentCard(p); t.position.set(.37, .018, .22); t.rotation.y = Math.PI / 2; g.add(t);
+  ];
+  const list = [1.35, .1, -1.15, -2.4];
+  list.forEach((z, i) => {
+    const g = new THREE.Group(); g.position.set(X0 + .02, 2.12, z); g.rotation.y = Math.PI / 2; world.add(g);
+    const fw = .62, fh = .78;
+    const fr = new THREE.Shape(); fr.moveTo(-fw / 2 - .06, -fh / 2 - .06); fr.lineTo(fw / 2 + .06, -fh / 2 - .06); fr.lineTo(fw / 2 + .06, fh / 2 + .06); fr.lineTo(-fw / 2 - .06, fh / 2 + .06);
+    const hole = new THREE.Path(); hole.moveTo(-fw / 2, -fh / 2); hole.lineTo(-fw / 2, fh / 2); hole.lineTo(fw / 2, fh / 2); hole.lineTo(fw / 2, -fh / 2); fr.holes.push(hole);
+    add(g, G("frameG", () => new THREE.ExtrudeGeometry(fr, { depth: .03, bevelEnabled: true, bevelThickness: .015, bevelSize: .012, bevelSegments: 3 })), mat.gold, 0, 0, .005);
+    const tex = canvasTex(620, 780, (x, w, h) => {
+      x.fillStyle = "#f8f1e7"; x.fillRect(0, 0, w, h);
+      for (let k = 0; k < 2500; k++) { x.fillStyle = `rgba(120,90,60,${R(0, .035)})`; x.fillRect(R(0, w), R(0, h), 2, 2); }
+      x.strokeStyle = "#c9a46a"; x.lineWidth = 3; x.strokeRect(40, 40, w - 80, h - 80);
+      const [t1, t2] = ART[i](x, w, h);
+      x.fillStyle = "#7B2D42"; x.textAlign = "center"; const heb = /[\u0590-\u05FF]/.test(t1); x.direction = heb ? "rtl" : "ltr";
+      x.font = heb ? "700 62px 'Frank Ruhl Libre', serif" : "italic 600 76px 'Cormorant Garamond', serif"; x.fillText(t1, w / 2, 165);
+      x.fillStyle = "#9c7a45"; x.font = heb ? "500 34px 'Frank Ruhl Libre', serif" : "italic 48px 'Cormorant Garamond', serif"; x.fillText(t2, w / 2, 225);
+    });
+    add(g, new THREE.PlaneGeometry(fw + .02, fh + .02), M({ map: tex, roughness: .85, envMapIntensity: .3 }), 0, 0, .012, { cast: false });
+    add(g, new THREE.CylinderGeometry(.018, .018, .36, 16), mat.brass, 0, fh / 2 + .12, .09, { rz: Math.PI / 2, cast: false });
+    add(g, BOX(.32, .006, .012), mat.led, 0, fh / 2 + .105, .1, { cast: false });
   });
 }
 
@@ -1637,7 +1671,7 @@ let introT = -1, flight = null, intro = true;
 const STATIONS = [ // walking order: in, left side front→back, back wall, right side back→front
   { id: "door", name: "כניסה", x: 0, z: mobile ? 3.4 : 5.3, yaw: mobile ? .18 : 0, pitch: mobile ? -.16 : -.04 },
   { id: "window", name: "החלון", x: .6, z: 3.6, yaw: Math.PI / 2 + .25, pitch: .02 },
-  { id: "vitrine", name: "הוויטרינה", x: -.2, z: -.55, yaw: Math.PI / 2 - .12, pitch: -.14 },
+  { id: "vitrine", name: "הוויטרינה", x: -.45, z: -.55, yaw: Math.PI / 2 - .12, pitch: -.36 },
   { id: "wall", name: "קיר המתנות", x: 0, z: innerWidth < 700 ? -2.75 : -3.55, yaw: 0, pitch: innerWidth < 700 ? .1 : .04 },
   { id: "fridges", name: "המקררים", x: .2, z: -1.65, yaw: -Math.PI / 2, pitch: -.12 },
   { id: "counter", name: "הדלפק", x: .35, z: 2.35, yaw: -Math.PI / 2 + .18, pitch: -.3 }
