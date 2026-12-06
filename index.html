@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<link rel="preconnect" href="https://unpkg.com" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מתוקים של אושר</title>
@@ -34,9 +33,9 @@
 <meta property="og:image:type" content="image/jpeg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23FBEDEE' stroke='%23B8935A' stroke-width='2'/%3E%3Cpath d='M18 34l3 17c4 2 18 2 22 0l3-17z' fill='%23E8A6B4' stroke='%237B2D42' stroke-width='2'/%3E%3Cpath d='M16 34c-4 0-4-6 0-7-1-5 4-7 6-4 1-6 5-8 9-6 1-4 7-4 8 0 4-1 6 3 4 6 4 0 5 4 3 6 2 3-1 5-3 5z' fill='%23FFF8F2' stroke='%237B2D42' stroke-width='2'/%3E%3Ccircle cx='32' cy='14' r='4.5' fill='%23C21E3A'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"מתוקים של אושר","description":"קונדיטוריה ביתית בעבודת יד: עוגות מעוצבות, עוגות גן, מארזי פחזניות וקינוחים. הזמנה בווטסאפ.","telephone":"+972-52-230-5681","priceRange":"₪₪","servesCuisine":"קינוחים ועוגות","address":{"@type":"PostalAddress","addressLocality":"ראשון לציון","addressRegion":"מזרח העיר","addressCountry":"IL"},"areaServed":"ראשון לציון והסביבה","image":"og-image.jpg"}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Assistant:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/FrankRuhlLibre-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
   --cream:#FCF3F2; --ivory:#F7E4E4; --paper:#FFFBFA;
@@ -370,7 +369,7 @@ textarea.in{min-height:84px;resize:vertical}
 .cta .btn{background:var(--gold2);color:var(--cocoa)}
 .cta .btn:hover{background:#fff}
 footer{padding:70px 0 30px;color:var(--muted);font-size:.95rem}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:30px;padding-bottom:40px;border-bottom:1px solid var(--line)}
 .foot h5{font-family:var(--serif);font-weight:500;font-size:1.1rem;color:var(--cocoa);margin-bottom:12px}
 .foot a{display:block;margin-bottom:6px}.foot a:hover{color:var(--gold)}
 .copy{display:flex;justify-content:space-between;padding-top:22px;font-size:.85rem;flex-wrap:wrap;gap:10px}
@@ -803,8 +802,9 @@ header.scrolled{background:rgba(252,243,242,.97)}.catbar{background:rgba(252,243
       <div><h5>ניווט</h5><a href="#catalog">הקטלוג</a><a href="#gallery">גלריה</a><a href="#custom">עיצוב אישי</a><a href="#how">איך מזמינים</a><a href="#faq">שאלות</a></div>
       <div><h5>יצירת קשר</h5><a class="wa-general" href="#" target="_blank" rel="noopener">ווטסאפ</a><a href="#" id="igLink" target="_blank" rel="noopener">אינסטגרם</a></div>
       <div><h5>איסוף</h5><p id="areaText">איסוף מראשון לציון מזרח</p><p>בתיאום מראש · כשר</p></div>
+      <div><h5>מידע</h5><a href="terms.html">תקנון ותנאי שימוש</a><a href="terms.html#cancel">ביטולים והחזרים</a><a href="privacy.html">מדיניות פרטיות ועוגיות</a><a href="#" data-a11y-doc>הצהרת נגישות</a></div>
     </div>
-    <div class="copy"><span>© <span id="yr"></span> מתוקים של אושר. כל הזכויות שמורות.</span><span><a href="#" data-a11y-doc>הצהרת נגישות</a> · נאפה באהבה ✦</span></div>
+    <div class="copy"><span>© <span id="yr"></span> מתוקים של אושר. כל הזכויות שמורות.</span><span>נאפה באהבה ✦</span></div>
   </div>
 </footer>
 
@@ -1280,7 +1280,7 @@ renderCatalog();renderCart();drawB();
 {const hp=location.hash.match(/^#p=([\w-]+)/); if(hp&&PRODUCTS.some(p=>p.id===hp[1])) setTimeout(()=>openModal(hp[1]),350);}
 </script>
 
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.min.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+
 <script>/* בלי WebGL: לא מציגים את הקונדיטוריה */(function(){try{var c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl")))throw 0}catch(e){var s=document.getElementById("shop");s&&s.remove();document.querySelectorAll("[data-shop]").forEach(function(b){b.remove()})}})();</script>
 <script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.min.js?v=1796567953");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
 <script type="module" src="patisserie.min.js?v=1796567953"></script>
