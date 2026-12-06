@@ -2,7 +2,6 @@
 <html lang="he" dir="rtl">
 <head>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.min.js" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מתוקים של אושר</title>
@@ -12,6 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <!-- אחרי העלאה לאינטרנט: להחליף לכתובת מלאה, למשל https://www.example.co.il/og-image.jpg -->
+<link rel="modulepreload" href="patisserie.min.js?v=1796534952">
 <meta property="og:image" content="https://naorparvi33-creator.github.io/osher-sweets/og-image.jpg">
 <meta property="og:url" content="https://naorparvi33-creator.github.io/osher-sweets/">
 <link rel="canonical" href="https://naorparvi33-creator.github.io/osher-sweets/">
@@ -241,7 +241,7 @@ header.scrolled{background:rgba(252,243,242,.88);backdrop-filter:blur(14px);box-
 .so-bar>svg{width:22px;height:22px;color:var(--gold);flex:none}
 .so-bar input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:1.15rem;color:var(--cocoa);padding:12px 0;min-width:0}
 .so-bar input::-webkit-search-cancel-button{display:none}
-.so-x{padding:10px 14px;border-radius:14px;color:var(--muted);font-size:.92rem;flex:none}
+.so-x{padding:10px 16px;border-radius:14px;color:var(--cocoa);font-weight:700;font-size:.95rem;flex:none;border:1px solid rgba(184,147,90,.55);background:var(--cream)}
 .so-x:hover{background:var(--cream)}
 .so-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 2px;justify-content:center}
 .so-chips button{padding:7px 15px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:.88rem;transition:.2s}
@@ -814,7 +814,7 @@ html.poster .a11y-btn,.shop.poster .shop-top,.shop.poster .shop-skip,.shop.poste
 <div class="search-ov" id="searchOv" role="dialog" aria-modal="true" aria-label="חיפוש">
   <div class="so-box">
     <div class="so-title">מה מתחשק לכם היום?</div>
-    <div class="so-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="soInput" type="search" placeholder="עוגה, פחזניות, יום הולדת, פיסטוק…" autocomplete="off"><button class="so-x" data-close-search>סגירה</button></div>
+    <div class="so-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="soInput" type="search" placeholder="עוגה, פחזניות, יום הולדת, פיסטוק…" autocomplete="off"><button class="so-x" data-close-search aria-label="סגירת החיפוש">✕ סגירה</button></div>
     <div class="so-chips" id="soChips"></div>
     <div class="so-results" id="soResults"></div>
   </div>
@@ -1073,7 +1073,11 @@ function renderGallery(){
 }
 $("#masonry").addEventListener("click",e=>{const b=e.target.closest("[data-gi]"); if(b) openLB(GAL,+b.dataset.gi);});
 let LB=[],LBi=0,swiped=false,sx=null;
-function openLB(items,i){LB=items;LBi=Math.max(0,i);showLB();$("#lb").classList.add("on");$("#lb").setAttribute("aria-hidden","false");}
+/* the phone's "back" button closes what is open (search, product, menu, cart, gallery) instead of leaving the site */
+var ovPushed=false;
+function markOv(){if(ovPushed)return;try{history.pushState({ov:1},"",location.href);ovPushed=true;}catch(e){}}
+addEventListener("popstate",()=>{if(!ovPushed)return;ovPushed=false;if($("#lb").classList.contains("on")&&$("#modal").classList.contains("on")){closeLB();markOv();return;}closeAll();});
+function openLB(items,i){markOv();LB=items;LBi=Math.max(0,i);showLB();$("#lb").classList.add("on");$("#lb").setAttribute("aria-hidden","false");}
 function showLB(){const it=LB[LBi]; $("#lbImg").src=it.src; $("#lbImg").alt=it.cap||"";
   $("#lbCap").innerHTML=`<span>${it.cap||""}</span><small>${LBi+1} / ${LB.length}</small>${it.pid?`<a href="#" data-order="${it.pid}">להזמנה</a>`:""}`;}
 function stepLB(d){if(LB.length<2)return; LBi=(LBi+d+LB.length)%LB.length; showLB();}
@@ -1088,7 +1092,7 @@ $("#lb").addEventListener("click",e=>{
 });
 
 /* --- menu + search --- */
-function openMenu(){closeAll();$("#overlay").classList.add("on");$("#menuDrawer").classList.add("on");}
+function openMenu(){closeAll();markOv();$("#overlay").classList.add("on");$("#menuDrawer").classList.add("on");}
 $("#burger").onclick=openMenu; $("#bbMenu").onclick=openMenu;
 $$("[data-close-menu]").forEach(a=>a.addEventListener("click",()=>closeAll()));
 ["#hdrSearch","#cbSearch","#mdSearch","#bbSearch"].forEach(id=>$(id).onclick=()=>openSearch());
@@ -1098,7 +1102,7 @@ const hay=p=>norm([p.name,p.desc,p.meta,p.tag,(catOf(p.cat)||{}).name,...((p.opt
 const QUICK=["יום הולדת","פחזניות","עוגת גן","פיסטוק","שוקולד","לב","מארז","בת מצווה"];
 $("#soChips").innerHTML=QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join("");
 let srSel=0;
-function openSearch(q=""){closeAll();$("#searchOv").classList.add("on");const i=$("#soInput");i.value=q;runSearch();setTimeout(()=>i.focus(),80);}
+function openSearch(q=""){closeAll();markOv();$("#searchOv").classList.add("on");const i=$("#soInput");i.value=q;runSearch();setTimeout(()=>i.focus(),80);}
 function closeSearch(){$("#searchOv").classList.remove("on");}
 function hl(t,q){if(!q)return t;const i=t.indexOf(q);return i<0?t:t.slice(0,i)+"<mark>"+t.slice(i,i+q.length)+"</mark>"+t.slice(i+q.length);}
 function runSearch(){
@@ -1138,7 +1142,7 @@ function openModal(id){
   $("#qVal").textContent=1; $("#mDed").value=""; $("#mNotes").value=""; $("#mDate").value="";
   $("#mDedWrap").style.display=cur.dedication?"":"none";
   $("#mCust").value=store.get("osh_name","");
-  $("#overlay").classList.add("on"); $("#modal").classList.add("on");
+  $("#overlay").classList.add("on"); $("#modal").classList.add("on"); markOv();
 }
 window.OSH={PRODUCTS,openModal,priceText,CATS:Object.fromEntries(CATEGORIES.map(c=>[c.id,c.name]))};
 function closeAll(){$("#overlay").classList.remove("on");$("#modal").classList.remove("on");$("#drawer").classList.remove("on");$("#menuDrawer").classList.remove("on");closeSearch();closeLB();if(location.hash.startsWith("#p=")){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}}
@@ -1176,7 +1180,7 @@ function renderCart(){
 }
 $("#cartList").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){cart.splice(+b.dataset.rm,1);saveCart()}});
 function openCart(){$("#cartBtn").onclick();}
-$("#cartBtn").onclick=()=>{closeAll();$("#cCust").value=store.get("osh_name","");$("#overlay").classList.add("on");$("#drawer").classList.add("on")};
+$("#cartBtn").onclick=()=>{closeAll();markOv();$("#cCust").value=store.get("osh_name","");$("#overlay").classList.add("on");$("#drawer").classList.add("on")};
 $("#cartSend").onclick=()=>{
   if(!cart.length){toast("הסל ריק");return}
   const name=$("#cCust").value.trim(); store.set("osh_name",name);
@@ -1250,7 +1254,7 @@ renderCatalog();renderCart();drawB();
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.min.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script>/* בלי WebGL: לא מציגים את הקונדיטוריה */(function(){try{var c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl")))throw 0}catch(e){var s=document.getElementById("shop");s&&s.remove();document.querySelectorAll("[data-shop]").forEach(function(b){b.remove()})}})();</script>
-<script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.js?v=1796534379");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
-<script type="module" src="patisserie.js?v=1796534379"></script>
+<script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.min.js?v=1796534952");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
+<script type="module" src="patisserie.min.js?v=1796534952"></script>
 </body>
 </html>
