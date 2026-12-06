@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <!-- אחרי העלאה לאינטרנט: להחליף לכתובת מלאה, למשל https://www.example.co.il/og-image.jpg -->
-<link rel="modulepreload" href="patisserie.min.js?v=1796534952">
+<link rel="modulepreload" href="patisserie.min.js?v=1796535499">
 <meta property="og:image" content="https://naorparvi33-creator.github.io/osher-sweets/og-image.jpg">
 <meta property="og:url" content="https://naorparvi33-creator.github.io/osher-sweets/">
 <link rel="canonical" href="https://naorparvi33-creator.github.io/osher-sweets/">
@@ -372,7 +372,7 @@ footer{padding:70px 0 30px;color:var(--muted);font-size:.95rem}
 @keyframes ripple{to{transform:scale(1.6);opacity:0}}
 
 /* modal + drawer */
-.overlay{position:fixed;inset:0;background:rgba(46,28,24,.45);backdrop-filter:blur(6px);z-index:80;opacity:0;pointer-events:none;transition:.35s}
+.overlay{position:fixed;inset:0;background:rgba(46,28,24,.55);z-index:80;opacity:0;pointer-events:none;transition:.35s}
 .overlay.on{opacity:1;pointer-events:auto}
 .modal{position:fixed;z-index:90;top:50%;left:50%;width:min(760px,calc(100% - 24px));max-height:calc(100svh - 24px);overflow:auto;background:var(--paper);border-radius:28px;transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:.4s cubic-bezier(.2,.8,.2,1);display:grid;grid-template-columns:.9fr 1.1fr}
 .modal.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
@@ -410,6 +410,10 @@ footer{padding:70px 0 30px;color:var(--muted);font-size:.95rem}
 .ci h5{font-family:var(--serif);font-weight:500;font-size:1.1rem}
 .ci small{color:var(--muted);display:block;font-size:.82rem}
 .ci .rm{margin-inline-start:auto;color:var(--muted);font-size:.85rem;align-self:start}
+.ci .cq{display:inline-flex;align-items:center;gap:2px;margin-top:6px;border:1px solid var(--line);border-radius:999px;background:var(--cream)}
+.ci .cq button{width:34px;height:34px;font-size:1.05rem}
+.ci .cq span{min-width:22px;text-align:center;font-weight:700;font-size:.9rem}
+.ci .sub{font-weight:700;color:var(--cocoa);font-size:.88rem;margin-top:4px}
 .drawer-foot{padding:20px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .total{display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.3rem}
 .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,30px);background:var(--cocoa);color:#FBF3E8;padding:12px 22px;border-radius:999px;z-index:100;opacity:0;transition:.4s;font-size:.95rem;pointer-events:none}
@@ -1166,19 +1170,19 @@ $("#mSend").onclick=()=>{
   const name=$("#mCust").value.trim(); store.set("osh_name",name);
   send(`שלום אושרת! 🍰\nהגעתי מהאתר ואשמח להזמין:\n\n${itemLines(itemFromModal())}${name?`\n\nשם: ${name}`:""}\n\nתודה!`);
 };
-$("#mAdd").onclick=()=>{store.set("osh_name",$("#mCust").value.trim());cart.push(itemFromModal());saveCart();closeAll();toast(`${cur.name} נוסף לסל ✓`)};
+$("#mAdd").onclick=()=>{if(!cur||!$("#modal").classList.contains("on"))return;store.set("osh_name",$("#mCust").value.trim());const it=itemFromModal(),same=cart.find(c=>c.id===it.id&&c.opts===it.opts&&c.date===it.date&&c.ded===it.ded&&c.notes===it.notes);if(same)same.qty+=it.qty;else cart.push(it);saveCart();closeAll();toast(`${cur.name} נוסף לסל ✓`)};
 
 /* --- cart --- */
 let cart=store.get("osh_cart",[]).filter(it=>PRODUCTS.some(p=>p.id===it.id));
 function saveCart(){store.set("osh_cart",cart);renderCart()}
 function renderCart(){
   const c=$("#cartCount"); const n=cart.reduce((s,i)=>s+i.qty,0); c.textContent=n; c.classList.toggle("on",n>0);const bb=$("#bbCount");if(bb){bb.textContent=n;bb.classList.toggle("on",n>0);}
-  $("#cartList").innerHTML=cart.length?cart.map((it,i)=>{const p=PRODUCTS.find(x=>x.id===it.id);return`<div class="ci"><div class="th">${imgOf(p)}</div><div><h5>${p.name}</h5><small>כמות: ${it.qty} · ${priceText(p)}${p.unit?" "+p.unit:""}</small>${it.opts?`<small>טעמים: ${it.opts}</small>`:""}${it.date?`<small>לתאריך: ${fmtDate(it.date)}</small>`:""}${it.ded?`<small>כיתוב: ${it.ded}</small>`:""}${it.notes?`<small>${it.notes}</small>`:""}</div><button class="rm" data-rm="${i}">הסרה</button></div>`}).join(""):`<p style="color:var(--muted);text-align:center;padding:40px 0">הסל עדיין ריק.<br>בחרו משהו מתוק מהקטלוג 🍰</p>`;
+  $("#cartList").innerHTML=cart.length?cart.map((it,i)=>{const p=PRODUCTS.find(x=>x.id===it.id);return`<div class="ci"><div class="th">${imgOf(p)}</div><div><h5>${p.name}</h5><small>${priceText(p)}${p.unit?" "+p.unit:""}</small><div class="cq"><button type="button" data-cq="${i}" data-d="-1" aria-label="להוריד אחד">−</button><span>${it.qty}</span><button type="button" data-cq="${i}" data-d="1" aria-label="להוסיף אחד">+</button></div>${p.price&&it.qty>1?`<div class="sub">סה״כ: ${ils(p.price*it.qty)}</div>`:""}${it.opts?`<small>טעמים: ${it.opts}</small>`:""}${it.date?`<small>לתאריך: ${fmtDate(it.date)}</small>`:""}${it.ded?`<small>כיתוב: ${it.ded}</small>`:""}${it.notes?`<small>${it.notes}</small>`:""}</div><button class="rm" data-rm="${i}">הסרה</button></div>`}).join(""):`<p style="color:var(--muted);text-align:center;padding:40px 0">הסל עדיין ריק.<br>בחרו משהו מתוק מהקטלוג 🍰</p>`;
   const tot=cart.reduce((s,it)=>s+(PRODUCTS.find(x=>x.id===it.id).price||0)*it.qty,0);
   const noPrice=cart.some(it=>!PRODUCTS.find(y=>y.id===it.id).price), from=cart.some(it=>PRODUCTS.find(y=>y.id===it.id).from);
   $("#cartTotal").textContent=!cart.length?ils(0):!tot?"מחיר לפי הזמנה":(from||noPrice?"החל מ־":"")+ils(tot)+(noPrice?" + מוצרים במחיר לפי הזמנה":"");
 }
-$("#cartList").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){cart.splice(+b.dataset.rm,1);saveCart()}});
+$("#cartList").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){cart.splice(+b.dataset.rm,1);saveCart();return}const q=e.target.closest("[data-cq]");if(q){const it=cart[+q.dataset.cq];if(!it)return;it.qty=Math.max(1,it.qty+(+q.dataset.d));saveCart()}});
 function openCart(){$("#cartBtn").onclick();}
 $("#cartBtn").onclick=()=>{closeAll();markOv();$("#cCust").value=store.get("osh_name","");$("#overlay").classList.add("on");$("#drawer").classList.add("on")};
 $("#cartSend").onclick=()=>{
@@ -1254,7 +1258,7 @@ renderCatalog();renderCart();drawB();
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.min.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script>/* בלי WebGL: לא מציגים את הקונדיטוריה */(function(){try{var c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl")))throw 0}catch(e){var s=document.getElementById("shop");s&&s.remove();document.querySelectorAll("[data-shop]").forEach(function(b){b.remove()})}})();</script>
-<script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.min.js?v=1796534952");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
-<script type="module" src="patisserie.min.js?v=1796534952"></script>
+<script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.min.js?v=1796535499");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
+<script type="module" src="patisserie.min.js?v=1796535499"></script>
 </body>
 </html>

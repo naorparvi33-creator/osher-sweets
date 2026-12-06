@@ -283,11 +283,12 @@ document.getElementById("peekBtn").onclick = () => {
 };
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; last = performance.now(); }).observe(host);
 
+const ovEl = document.getElementById("overlay");
 const tmp = new THREE.Vector3(), right = new THREE.Vector3(), lookAt = new THREE.Vector3();
 const GAP = .55;
 function frame(now) {
   requestAnimationFrame(frame);
-  if (!visible || document.hidden || document.body.classList.contains("in-shop")) { last = now; return; }
+  if (!visible || document.hidden || document.body.classList.contains("in-shop") || ovEl?.classList.contains("on")) { last = now; return; }
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   const still = isStill();
   clock += still ? 0 : dt;

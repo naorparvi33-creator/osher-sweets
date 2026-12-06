@@ -1823,11 +1823,12 @@ focusCanvas.addEventListener("click", e => { if (Math.abs(fVel) < .002 && e.targ
 addEventListener("keydown", e => { if (e.key === "Escape" && focusOn && !document.querySelector("#modal.on")) closeFocus(); });
 
 /* ================= loop ================= */
+const ovEl = document.getElementById("overlay");
 let running = false, last = 0, time = 0, prSteps = 0; const perf = { n: 0, sum: 0 };
 function frame(now) {
   if (!running) return;
   requestAnimationFrame(frame);
-  if (document.hidden) { last = now; return; }
+  if (document.hidden || ovEl?.classList.contains("on")) { last = now; return; }
   const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; time += dt;
   // intro: approach the storefront, doors swing open, glide inside
   if (intro) {
