@@ -872,6 +872,79 @@ function numCake(kind = "choc") {
   }
   return g;
 }
+/* themeCake (photo theme-1): round cake, rows of piped rosettes in ombré (cream → caramel → chocolate), white top with chocolate writing */
+function themeCakeModel() {
+  const g = new THREE.Group(); const r = .12, h = .15;
+  add(g, new THREE.CylinderGeometry(.16, .16, .008, 48), memo("boardWhite", () => M({ color: 0xf4f1ec, roughness: .5 })), 0, .004, 0);
+  add(g, new THREE.CylinderGeometry(r - .004, r - .004, h, 48), cream(0xf3e6d6), 0, .008 + h / 2, 0);
+  const ros = G("rosette", () => { // piped swirl: a spiral tube that winds inward and up
+    const pts = []; for (let i = 0; i <= 60; i++) { const t = i / 60, a = t * TAU * 2.2, rr = .014 * (1 - t * .8); pts.push(new THREE.Vector3(Math.cos(a) * rr, Math.sin(a) * rr, t * .009)); }
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, .0055, 8, false); });
+  const cols = [0x7a4a2e, 0x9c6a45, 0xc29470, 0xe2c6a8, 0xfbf3ea];
+  cols.forEach((c, row) => { const y = .008 + .016 + row * .03, n = 30, L = []; for (let i = 0; i < n; i++) { const a = (i + row * .5) / n * TAU; L.push([Math.sin(a) * (r + .002), y, Math.cos(a) * (r + .002), 0, a, 0]); } scatter(g, ros, cream(c, { sheen: .5 }), L); });
+  { const n = 26, L = []; for (let i = 0; i < n; i++) { const a = i / n * TAU; L.push([Math.sin(a) * (r - .012), .008 + h + .001, Math.cos(a) * (r - .012), -Math.PI / 2, 0, a]); } scatter(g, ros, cream(0xfffbf4, { sheen: .5 }), L); }
+  const txt = memo("themeTopTex", () => canvasTex(512, 512, (x, w, hh) => { x.fillStyle = "#fffbf4"; x.fillRect(0, 0, w, hh); x.fillStyle = "#3a170c"; x.textAlign = "center"; x.direction = "rtl"; x.font = "700 170px 'Frank Ruhl Libre', serif"; x.fillText("22", w / 2, 210); x.font = "700 82px 'Frank Ruhl Libre', serif"; x.fillText("מזל טוב", w / 2, 315); x.fillText("אהוב שלנו", w / 2, 405); }));
+  add(g, new THREE.CircleGeometry(r - .02, 48), M({ map: txt, roughness: .7, envMapIntensity: .3 }), 0, .008 + h + .0012, 0, { rx: -Math.PI / 2, cast: false });
+  return g;
+}
+/* tray boxes of her assorted sweets (photos box-1 / bday-2) */
+function sweetsBits(g, w, d, y, opts) {
+  const nx = opts.nx, nz = opts.nz, sx = w / nx, sz = d / nz, skip = opts.skip || (() => false); let k = 0;
+  const donutG = G("miniDonut", () => new THREE.TorusGeometry(.012, .007, 10, 20));
+  const puffG = G("miniPuff", () => { const s = new THREE.SphereGeometry(.016, 14, 10); s.scale(1, .75, 1); return s; });
+  const cupG = G("miniCup", () => new THREE.CylinderGeometry(.016, .013, .016, 18));
+  const meringG = G("meringue", () => new THREE.ConeGeometry(.012, .022, 12));
+  const glazes = [0xe58aa5, 0x5a2e16, 0xf2d7a6, 0xd06a8a];
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+    const x = -w / 2 + sx * (i + .5), z = -d / 2 + sz * (j + .5); if (skip(x, z)) continue; const t = (k++ + i) % opts.kinds.length, kind = opts.kinds[t];
+    if (kind === "mac") { const m = macaron(MAC[(i + j) % 6]); m.position.set(x, y + .002, z); m.rotation.x = -.35; g.add(m); }
+    if (kind === "donut") { add(g, donutG, memo("dough", () => M({ color: 0xc98a4e, roughness: .6 })), x, y + .007, z, { rx: Math.PI / 2 }); add(g, donutG, cream(glazes[(i * 3 + j) % 4], { r: .3 }), x, y + .01, z, { rx: Math.PI / 2, s: 1.02 }); }
+    if (kind === "puff") { add(g, puffG, memo("puffDough", () => M({ color: 0xd9a462, roughness: .7 })), x, y + .012, z); add(g, G("puffCap", () => { const s = new THREE.SphereGeometry(.0165, 14, 8, 0, TAU, 0, Math.PI / 2.6); s.scale(1, .75, 1); return s; }), cream([0x5a2e16, 0xf3ead8, 0xe8a6b4][(i + j) % 3], { r: .3 }), x, y + .013, z); }
+    if (kind === "brulee") { add(g, cupG, memo("bruleeCup", () => M({ color: 0xf7f3ec, roughness: .4 })), x, y + .008, z); add(g, G("bruleeTop", () => new THREE.CircleGeometry(.0145, 20)), memo("bruleeTopM", () => M({ color: 0xc98432, roughness: .25, clearcoat: .8 })), x, y + .0165, z, { rx: -Math.PI / 2, cast: false }); }
+    if (kind === "choc") add(g, G("chocCube", () => RBOX(.026, .016, .026, .004, 2)), memo("chocCubeM", () => M({ color: 0x4a2414, roughness: .35, clearcoat: .4 })), x, y + .008, z, { ry: R(-.3, .3) });
+    if (kind === "mer") add(g, meringG, cream([0xfff7f2, 0xf6c9d6][(i + j) % 2]), x, y + .011, z);
+  }
+}
+function plaque(text, sub, w, d, bg, ink, frame) {
+  const g = new THREE.Group();
+  const tex = canvasTex(512, Math.round(512 * d / w), (x, cw, ch) => { x.fillStyle = bg; x.fillRect(0, 0, cw, ch); if (frame) { x.strokeStyle = frame; x.lineWidth = 16; x.strokeRect(14, 14, cw - 28, ch - 28); } x.fillStyle = ink; x.textAlign = "center"; x.direction = "rtl"; let fs = 120; x.font = `700 ${fs}px 'Frank Ruhl Libre', serif`; while (x.measureText(text).width > cw - 70) { fs -= 6; x.font = `700 ${fs}px 'Frank Ruhl Libre', serif`; } x.fillText(text, cw / 2, sub ? ch * .5 : ch * .5 + fs * .35); if (sub) { x.font = "600 64px 'Frank Ruhl Libre', serif"; x.fillText(sub, cw / 2, ch * .5 + 80); } });
+  add(g, RBOX(w, .01, d, .004, 2), memo("plaqueBase" + bg, () => M({ color: new THREE.Color(bg), roughness: .4 })), 0, .005, 0);
+  add(g, new THREE.PlaneGeometry(w - .004, d - .004), M({ map: tex, roughness: .4, clearcoat: .3 }), 0, .0105, 0, { rx: -Math.PI / 2, cast: false });
+  return g;
+}
+function boxDesignedModel() { // kraft box, assorted mini sweets, chocolate plaque with a gold frame
+  const g = new THREE.Group(); const w = .42, d = .3;
+  const kraft = memo("kraftM", () => M({ color: 0xa8774a, roughness: .85 }));
+  add(g, BOX(w, .004, d), kraft, 0, .002, 0);
+  [d / 2, -d / 2].forEach(z => add(g, BOX(w + .004, .045, .004), kraft, 0, .0225, z)); [w / 2, -w / 2].forEach(x => add(g, BOX(.004, .045, d), kraft, x, .0225, 0));
+  sweetsBits(g, w - .02, d - .02, .004, { nx: 11, nz: 8, kinds: ["donut", "puff", "mac", "brulee", "choc", "puff", "mac"], skip: (x, z) => Math.abs(x) < .1 && z < .02 && z > -.12 });
+  const p = plaque("חג שמח", "תודה", .19, .1, "#4a2414", "#f1d39a", "#c9a046"); p.position.set(0, .03, -.05); p.rotation.x = -.25; g.add(p);
+  return g;
+}
+function boxBirthdayModel() { // white box, round pink name disc, chocolate number, macarons, meringues, donuts
+  const g = new THREE.Group(); const w = .3, d = .42;
+  openBox(g, w, d, .045);
+  sweetsBits(g, w - .02, d - .02, .004, { nx: 7, nz: 10, kinds: ["mac", "mer", "donut", "choc", "mer", "donut"], skip: (x, z) => Math.hypot(x - .03, z + .06) < .09 || (x < -.02 && z > .05 && z < .17) });
+  const disc = new THREE.Group(); disc.position.set(.03, .03, -.06); disc.rotation.x = -.2; g.add(disc);
+  add(disc, new THREE.CylinderGeometry(.085, .085, .012, 48), memo("discGold", () => M({ color: 0xc9a046, metalness: .8, roughness: .3 })), 0, .006, 0);
+  const t = canvasTex(512, 512, (x, cw, ch) => { x.fillStyle = "#ef8f7e"; x.beginPath(); x.arc(256, 256, 256, 0, TAU); x.fill(); x.strokeStyle = "#fff5ec"; x.lineWidth = 14; x.strokeRect(150, 170, 212, 172); x.fillStyle = "#fff5ec"; x.textAlign = "center"; x.direction = "rtl"; x.font = "700 120px 'Frank Ruhl Libre', serif"; x.fillText("שם", 256, 300); });
+  add(disc, new THREE.CircleGeometry(.08, 48), M({ map: t, roughness: .5 }), 0, .0125, 0, { rx: -Math.PI / 2, cast: false });
+  const num = plaque("10", null, .1, .1, "#5a2e16", "#e3c389", null); num.position.set(-.07, .016, .11); num.rotation.x = -.2; g.add(num);
+  return g;
+}
+function cookiesTray() { // foil tray: walnut crinkle cookies (cookies-2) and rows of coloured coconut balls (cookies-1)
+  const g = new THREE.Group(); const w = .42, d = .3;
+  const foil = memo("foilM", () => M({ color: 0xd6d8dc, metalness: .85, roughness: .32 }));
+  add(g, BOX(w, .004, d), foil, 0, .002, 0);
+  [d / 2, -d / 2].forEach(z => add(g, BOX(w + .02, .04, .004), foil, 0, .02, z, { rx: z > 0 ? .25 : -.25 })); [w / 2, -w / 2].forEach(x => add(g, BOX(.004, .04, d + .02), foil, x, .02, 0, { rz: x > 0 ? -.25 : .25 }));
+  const ck = G("crinkle", () => { const s = new THREE.SphereGeometry(.022, 16, 10); s.scale(1, .55, 1); return s; });
+  const wal = G("walnut", () => { const s = new THREE.SphereGeometry(.011, 10, 8); s.scale(1, .5, .8); return s; });
+  const A = [], B = []; for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) { const x = -w / 2 + .03 + i * .042, z = -d / 2 + .028 + j * .048; A.push([x, .013, z, 0, R(0, 6), 0, R(.9, 1.05)]); B.push([x, .024, z, 0, R(0, 6), 0]); }
+  scatter(g, ck, cream(0xf2ece4, { r: .9 }), A); scatter(g, wal, memo("walnutM", () => M({ color: 0x8a5a2e, roughness: .8 })), B);
+  const ball = G("cocoBall", () => new THREE.SphereGeometry(.014, 14, 10)); const cc = [0xe8527a, 0xf2d21c, 0x5cb83c, 0x3d7fd6];
+  cc.forEach((c, row) => { const L = []; for (let i = 0; i < 6; i++) for (let k = 0; k < 2; k++) L.push([.02 + i * .031, .016, -d / 2 + .03 + (row * 2 + k) * .033]); scatter(g, ball, cream(c, { r: .95 }), L); });
+  return g;
+}
 /* donuts16 — 16 pink-glazed donuts with chocolate drizzle on a dark liner (photo donuts-1) */
 function donutsBox() {
   const g = new THREE.Group(); const w = .25, d = .25;
@@ -1271,25 +1344,24 @@ function backWall() {
   return g;
 }
 
-/* ---------- left wall gallery: her real photos in gold frames ---------- */
+/* ---------- left wall: display shelves above the vitrine with the products that had no 3D model ---------- */
 function frames() {
-  const list = [["themeCake", 1.2], ["boxDesigned", .05], ["boxBirthday", -1.1], ["cookies", -2.25]]; // products without a 3D model, each once
-  list.forEach(([id, z], i) => {
+  const list = [[themeCakeModel, "themeCake", 1.25], [boxDesignedModel, "boxDesigned", .05], [boxBirthdayModel, "boxBirthday", -1.15], [cookiesTray, "cookies", -2.3]];
+  list.forEach(([fn, id, z]) => {
     const p = P(id); if (!p) return;
-    const src = p.img || (p.gallery || [])[0];
-    const g = new THREE.Group(); g.position.set(X0 + .02, 2.12, z); g.rotation.y = Math.PI / 2; world.add(g);
-    const fw = .62, fh = .78;
-    const fr = new THREE.Shape(); fr.moveTo(-fw / 2 - .06, -fh / 2 - .06); fr.lineTo(fw / 2 + .06, -fh / 2 - .06); fr.lineTo(fw / 2 + .06, fh / 2 + .06); fr.lineTo(-fw / 2 - .06, fh / 2 + .06);
-    const hole = new THREE.Path(); hole.moveTo(-fw / 2, -fh / 2); hole.lineTo(-fw / 2, fh / 2); hole.lineTo(fw / 2, fh / 2); hole.lineTo(fw / 2, -fh / 2); fr.holes.push(hole);
-    add(g, new THREE.ExtrudeGeometry(fr, { depth: .03, bevelEnabled: true, bevelThickness: .015, bevelSize: .012, bevelSegments: 3 }), mat.gold, 0, 0, .005);
-    add(g, new THREE.PlaneGeometry(fw + .02, fh + .02), M({ color: 0xfbf4ec, roughness: .9 }), 0, 0, .012, { cast: false });
-    const pm = M({ color: 0xffffff, roughness: .65, clearcoat: .15, clearcoatRoughness: .4, envMapIntensity: .2 });
-    add(g, new THREE.PlaneGeometry(fw - .08, fh - .08), pm, 0, 0, .014, { cast: false });
-    loadImg(mini(src)).then(im => { if (!im) return; const c = document.createElement("canvas"); c.width = 540; c.height = 700; const x = c.getContext("2d"); const s = Math.max(540 / im.width, 700 / im.height); const pos = (p.pos || "50% 50%").split(" ").map(v => parseFloat(v) / 100); x.drawImage(im, (540 - im.width * s) * pos[0], (700 - im.height * s) * pos[1], im.width * s, im.height * s); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; pm.map = t; pm.needsUpdate = true; });
-    // picture light
-    add(g, new THREE.CylinderGeometry(.018, .018, .36, 16), mat.brass, 0, fh / 2 + .12, .09, { rz: Math.PI / 2, cast: false });
-    add(g, BOX(.32, .006, .012), mat.led, 0, fh / 2 + .105, .1, { cast: false });
-    register(g, id);
+    const g = new THREE.Group(); g.position.set(X0, 1.62, z); world.add(g);
+    add(g, BOX(.4, .035, .62), mat.walnut, .2, 0, 0);
+    add(g, BOX(.006, .012, .62), mat.brass, .4, -.004, 0, { cast: false });
+    [-.24, .24].forEach(dz => add(g, BOX(.02, .14, .02), mat.brass, .02, -.08, dz));
+    const o = fn(); register(o, id);
+    if (id === "themeCake") { o.position.set(.2, .018, 0); o.rotation.y = Math.PI / 2; o.scale.setScalar(1.15); g.add(o); }
+    else { // tilted on a walnut easel so the whole box faces the room (like a bakery display tray)
+      const tilt = new THREE.Group(); tilt.position.set(.05, .3, 0); tilt.rotation.z = -.85; g.add(tilt);
+      add(tilt, BOX(.36, .012, .5), mat.walnut, .16, -.008, 0);
+      o.rotation.y = Math.PI / 2; o.position.set(.16, 0, 0); tilt.add(o);
+      add(g, BOX(.02, .03, .5), mat.brass, .3, .03, 0); // lip that "holds" the tray
+    }
+    const t = tentCard(p); t.position.set(.37, .018, .22); t.rotation.y = Math.PI / 2; g.add(t);
   });
 }
 
@@ -1565,7 +1637,7 @@ let introT = -1, flight = null, intro = true;
 const STATIONS = [ // walking order: in, left side front→back, back wall, right side back→front
   { id: "door", name: "כניסה", x: 0, z: mobile ? 3.4 : 5.3, yaw: mobile ? .18 : 0, pitch: mobile ? -.16 : -.04 },
   { id: "window", name: "החלון", x: .6, z: 3.6, yaw: Math.PI / 2 + .25, pitch: .02 },
-  { id: "vitrine", name: "הוויטרינה", x: -.45, z: -.55, yaw: Math.PI / 2 - .12, pitch: -.36 },
+  { id: "vitrine", name: "הוויטרינה", x: -.2, z: -.55, yaw: Math.PI / 2 - .12, pitch: -.14 },
   { id: "wall", name: "קיר המתנות", x: 0, z: innerWidth < 700 ? -2.75 : -3.55, yaw: 0, pitch: innerWidth < 700 ? .1 : .04 },
   { id: "fridges", name: "המקררים", x: .2, z: -1.65, yaw: -Math.PI / 2, pitch: -.12 },
   { id: "counter", name: "הדלפק", x: .35, z: 2.35, yaw: -Math.PI / 2 + .18, pitch: -.3 }
