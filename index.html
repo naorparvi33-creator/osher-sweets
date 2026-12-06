@@ -1250,7 +1250,7 @@ renderCatalog();renderCart();drawB();
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.min.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script>/* בלי WebGL: לא מציגים את הקונדיטוריה */(function(){try{var c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl")))throw 0}catch(e){var s=document.getElementById("shop");s&&s.remove();document.querySelectorAll("[data-shop]").forEach(function(b){b.remove()})}})();</script>
-<script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.js");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
-<script type="module" src="patisserie.js"></script>
+<script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.js?v=1796534379");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
+<script type="module" src="patisserie.js?v=1796534379"></script>
 </body>
 </html>
