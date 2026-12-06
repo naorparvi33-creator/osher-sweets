@@ -42,6 +42,8 @@ const refreshShadows = () => { renderer.shadowMap.needsUpdate = true; };
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 host.appendChild(renderer.domElement);
 const ANISO = renderer.capabilities.getMaxAnisotropy();
+// photos arrive after the shaders are compiled: materials start with a 1px white map, so swapping in the photo never forces a new shader mid-walk (that was a stutter)
+const blankTex = (() => { const t = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; })();
 RectAreaLightUniformsLib.init();
 
 const scene = new THREE.Scene();
@@ -584,10 +586,10 @@ function sheetCake(p, w, d, colA = 0xf08fb0, colB = 0x6fd36a) {
   add(g, jitter(RBOX(w, h, d, .006, 3), .0002, 90), cream(0xfffcf7, { r: .55 }), 0, .004 + h / 2, 0);
   const top = .004 + h;
   const iw = w * .52, id = d * .56;
-  const photoMat = M({ color: 0xffffff, roughness: .38, clearcoat: .35 });
+  const photoMat = M({ color: 0xffffff, roughness: .38, clearcoat: .35, map: blankTex });
   add(g, new THREE.PlaneGeometry(iw, id), photoMat, 0, top + .0015, 0, { rx: -Math.PI / 2, cast: false });
   const src = p && (p.gallery?.[0] || p.img);
-  if (src) loadImg(mini(src)).then(im => { if (!im) return; const c = document.createElement("canvas"); c.width = 512; c.height = Math.round(512 * id / iw); const x = c.getContext("2d"); const sc = Math.max(c.width / (im.width * .5), c.height / (im.height * .42)); const sw = c.width / sc, sh = c.height / sc; x.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, 0, 0, c.width, c.height); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; photoMat.map = t; photoMat.needsUpdate = true; });
+  if (src) loadImg(mini(src)).then(im => { if (!im) return; const c = document.createElement("canvas"); c.width = 512; c.height = Math.round(512 * id / iw); const x = c.getContext("2d"); const sc = Math.max(c.width / (im.width * .5), c.height / (im.height * .42)); const sw = c.width / sc, sh = c.height / sc; x.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, 0, 0, c.width, c.height); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; photoMat.map = t; });
   const rect = (W, D, step) => { const pts = []; const per = [[-W / 2, -D / 2, W / 2, -D / 2], [W / 2, -D / 2, W / 2, D / 2], [W / 2, D / 2, -W / 2, D / 2], [-W / 2, D / 2, -W / 2, -D / 2]]; per.forEach(([x0, z0, x1, z1]) => { const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / step)); for (let i = 0; i < n; i++) pts.push([x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n]); }); return pts; };
   // inner white frame of small shells
   shellPath(g, rect(iw + .014, id + .014, .016), top + .001, cream(0xffffff), .75);
@@ -609,13 +611,13 @@ function sheetCake(p, w, d, colA = 0xf08fb0, colB = 0x6fd36a) {
 /** a material whose map is a crop of one of her real photos (crop = [x0,y0,x1,y1] as fractions) */
 function photoMat(src, crop = [0, 0, 1, 1], o = {}) {
   return memo("ph|" + src + crop.join() + (o.r ?? "") + (o.cc ?? ""), () => {
-    const m = M({ color: 0xffffff, roughness: o.r ?? .42, clearcoat: o.cc ?? .25, clearcoatRoughness: .25 });
+    const m = M({ color: 0xffffff, roughness: o.r ?? .42, clearcoat: o.cc ?? .25, clearcoatRoughness: .25, map: blankTex });
     loadImg(mini(src)).then(im => im || loadImg(thumb(src))).then(im => { // 480px copy is plenty for a 3D texture (≈4× smaller download)
       if (!im) return;
       const sx = im.width * crop[0], sy = im.height * crop[1], sw = im.width * (crop[2] - crop[0]), sh = im.height * (crop[3] - crop[1]);
       const c = document.createElement("canvas"); c.width = Math.round(sw); c.height = Math.round(sh);
       c.getContext("2d").drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; m.map = t; m.needsUpdate = true;
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; m.map = t;
     });
     return m;
   });
@@ -1503,8 +1505,8 @@ function outdoors() {
   const u = sky.material.uniforms; u.turbidity.value = 2.6; u.rayleigh.value = 1.25; u.mieCoefficient.value = .0035; u.mieDirectionalG.value = .86; u.sunPosition.value.copy(SUN_DIR);
   sky.material.fragmentShader = sky.material.fragmentShader.replace("gl_FragColor = vec4( retColor, 1.0 );", "gl_FragColor = vec4( retColor * 0.42, 1.0 );");
   scene.add(sky);
-  const viewMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(.97, .97, .95), fog: false, toneMapped: false });
-  loader.load(mobile ? "images/garden-view-m.jpg" : "images/garden-view.jpg", t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; viewMat.map = t; viewMat.needsUpdate = true; });
+  const viewMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(.97, .97, .95), fog: false, toneMapped: false, map: blankTex });
+  loader.load(mobile ? "images/garden-view-m.jpg" : "images/garden-view.jpg", t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; viewMat.map = t; });
   const zc = 4.2;
   const view = new THREE.Mesh(new THREE.PlaneGeometry(25, 15.1), viewMat); // 4928x2976 aspect
   view.position.set(X0 - 6.5, 3.05, zc); view.rotation.y = Math.PI / 2; world.add(view);
@@ -1680,7 +1682,7 @@ const STATIONS = [ // walking order: in, left side front→back, back wall, righ
   { id: "door", name: "כניסה", x: 0, z: mobile ? 3.4 : 5.3, yaw: mobile ? .18 : 0, pitch: mobile ? -.16 : -.04 },
   { id: "window", name: "החלון", x: .6, z: 3.6, yaw: Math.PI / 2 + .25, pitch: .02 },
   { id: "vitrine", name: "הוויטרינה", x: -.45, z: -.55, yaw: Math.PI / 2 - .12, pitch: -.36 },
-  { id: "wall", name: "קיר המתנות", x: 0, z: innerWidth < 700 ? -2.75 : -3.55, yaw: 0, pitch: innerWidth < 700 ? .1 : .04 },
+  { id: "wall", name: "קיר האריזות", x: 0, z: innerWidth < 700 ? -2.75 : -3.55, yaw: 0, pitch: innerWidth < 700 ? .1 : .04 },
   { id: "fridges", name: "המקררים", x: .2, z: -1.65, yaw: -Math.PI / 2, pitch: -.12 },
   { id: "counter", name: "הדלפק", x: .35, z: 2.35, yaw: -Math.PI / 2 + .18, pitch: -.3 }
 ];
@@ -1699,7 +1701,7 @@ function walk(dist) { if (intro) return; flight = null; if (typeof markerPulse !
 const stEl = document.getElementById("shopStations");
 stEl.innerHTML = STATIONS.map(s => `<button type="button" data-st="${s.id}">${s.name}</button>`).join("");
 function replayIntro() { // "כניסה" = watch the opening show again: back outside, doors close, then open and glide in
-  flight = null; closeFocus(); intro = true; introT = 0; shop.classList.remove("ready");
+  flight = null; closeFocus(); intro = true; introT = 0; lastDk = 0; shop.classList.remove("ready");
   doorL.rotation.y = 0; doorR.rotation.y = 0; refreshShadows();
   Object.assign(goal, { x: 0, z: 8.6, yaw: 0, pitch: .02 }); Object.assign(cam, goal);
   document.querySelectorAll("#shopStations button").forEach(x => x.classList.toggle("on", x.dataset.st === "door")); stIdx = 0; updateNow();
@@ -1832,7 +1834,9 @@ addEventListener("keydown", e => { if (e.key === "Escape" && focusOn && !documen
 
 /* ================= loop ================= */
 const ovEl = document.getElementById("overlay");
-let running = false, last = 0, time = 0, prSteps = 0; const perf = { n: 0, sum: 0 };
+let running = false, last = 0, time = 0, prSteps = 0, lastDk = 0, kick = 30, idleT = 0, skipped = false, prPending = false; const lastCam = { x: NaN, z: 0, yaw: 0, pitch: 0 };
+const wake = () => { kick = Math.max(kick, 8); };
+["pointermove", "pointerdown", "pointerup", "wheel", "keydown", "resize"].forEach(ev => addEventListener(ev, wake, { passive: true })); const perf = { n: 0, sum: 0 };
 function frame(now) {
   if (!running) return;
   requestAnimationFrame(frame);
@@ -1845,7 +1849,8 @@ function frame(now) {
     const T = 2.0, k = ease(Math.min(1, introT / T));
     goal.x = 0; goal.z = 8.6 + (STATIONS[0].z - 8.6) * k; goal.yaw = Math.sin(k * Math.PI) * .06; goal.pitch = .02 - k * .06;
     const dk = ease(Math.min(1, Math.max(0, (introT - .1) / 1.1)));
-    doorL.rotation.y = -dk * 1.45; doorR.rotation.y = dk * 1.45; if (dk > 0 && dk < 1) refreshShadows();
+    doorL.rotation.y = -dk * 1.45; doorR.rotation.y = dk * 1.45;
+    if (dk > 0 && (dk >= 1 ? lastDk < 1 : dk - lastDk > .12)) { refreshShadows(); lastDk = dk; } // a few shadow refreshes while the doors swing, not one every frame
     Object.assign(cam, goal);
     if (introT >= T) { intro = false; shop.classList.add("ready"); flyTo(STATIONS[0], .01); nextBtn.classList.add("nudge"); setTimeout(hideHint, 6000); }
   } else if (flight) {
@@ -1859,7 +1864,16 @@ function frame(now) {
   const breathe = 0;
   camera.position.set(cam.x + Math.sin(time * .5) * .006 * breathe, 1.6 + Math.sin(time * .9) * .005 * breathe, cam.z);
   camera.rotation.set(cam.pitch + Math.sin(time * .37) * .003 * breathe, cam.yaw + Math.sin(time * .29) * .004 * breathe, Math.sin(time * .41) * .0025 * breathe);
-  if (!intro && !focusOn && !flight && !down && prSteps < 2) { perf.n++; perf.sum += dt; if (perf.n === 60) { const avg = perf.sum / 60; if (avg > .022 && PR > 1.05) { PR = Math.max(1, PR * .82); prSteps++; renderer.setPixelRatio(PR); resize(); } perf.n = 0; perf.sum = 0; } }
+  // draw only when something on screen can have changed: a still shop costs nothing (no heat → the phone doesn't throttle → no stutters later)
+  const moved = Math.abs(cam.x - lastCam.x) + Math.abs(cam.z - lastCam.z) + Math.abs(cam.yaw - lastCam.yaw) + Math.abs(cam.pitch - lastCam.pitch) > 1e-5;
+  idleT += dt;
+  if (!(moved || intro || flight || focusOn || fT > 0 || kick > 0 || renderer.shadowMap.needsUpdate || marker.visible || idleT > .5)) { skipped = true; return; }
+  const wasSkipped = skipped; skipped = false;
+  if (kick > 0) kick--; idleT = 0; lastCam.x = cam.x; lastCam.z = cam.z; lastCam.yaw = cam.yaw; lastCam.pitch = cam.pitch;
+  // (the first frame after a pause looks slow: don't count it)
+  // measure while walking too (that's when it matters), but only switch quality once standing still
+  if (!wasSkipped && !intro && !focusOn && !down && prSteps < 2) { perf.n++; perf.sum += dt; if (perf.n === 60) { if (perf.sum / 60 > .022 && PR > 1.05) prPending = true; perf.n = 0; perf.sum = 0; } }
+  if (prPending && !flight && !intro && !down) { prPending = false; PR = Math.max(1, PR * .82); prSteps++; renderer.setPixelRatio(PR); resize(); }
   composer.render(dt); // (quality changes happen above, before drawing, and never mid-move: no black frame)
   if (focusOn || fT > 0) {
     fT = Math.max(0, Math.min(1, fT + (focusOn ? dt / .62 : -dt / .36)));
@@ -1902,8 +1916,8 @@ function open(skipIntro) {
   shop.classList.add("on"); document.documentElement.classList.add("in-shop"); document.body.classList.add("in-shop");
   resize();
   if (skipIntro) { intro = false; shop.classList.add("ready"); ready.then(() => { doorL.rotation.y = -1.45; doorR.rotation.y = 1.45; }); Object.assign(goal, STATIONS[0]); Object.assign(cam, STATIONS[0]); }
-  else { intro = true; introT = -1; Object.assign(cam, { x: 0, z: 8.6, yaw: 0, pitch: .02 }); }
-  ready.then(() => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } });
+  else { intro = true; introT = -1; lastDk = 0; Object.assign(cam, { x: 0, z: 8.6, yaw: 0, pitch: .02 }); }
+  ready.then(() => { kick = 30; if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } });
   setTimeout(() => document.getElementById("shopExit").focus({ preventScroll: true }), 50);
 }
 function close() {

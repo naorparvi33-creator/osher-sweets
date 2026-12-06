@@ -10,7 +10,7 @@
 <meta property="og:description" content="עוגות מעוצבות, מארזים וקינוחים בעבודת יד · כשר · איסוף מראשון לציון מזרח · הזמנה בווטסאפ">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<link rel="modulepreload" href="patisserie.min.js?v=1796538303">
+<link rel="modulepreload" href="patisserie.min.js?v=1796567953">
 <link rel="modulepreload" href="shared-GHODGWDK.js">
 <meta property="og:image" content="https://osher-sweets.vercel.app/share.jpg">
 <meta property="og:image:secure_url" content="https://osher-sweets.vercel.app/share.jpg">
@@ -585,6 +585,13 @@ html.poster .a11y-btn,.shop.poster .shop-top,.shop.poster .shop-skip,.shop.poste
   .shop.focus .shop-card{transform:none}
   .shop-card p{font-size:.9rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .sc-photos img{width:46px;height:46px}
+}
+/* phones: no live blur behind bars/buttons that sit over scrolling content or the moving 3D (it was re-blurred every frame = stutter); slightly more solid colours instead */
+@media (max-width:760px),(pointer:coarse){
+header.scrolled,.catbar,.bbar,.layers-legend div,.ll-txt,.peek,.shop *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+header.scrolled{background:rgba(252,243,242,.97)}.catbar{background:rgba(252,243,242,.98)}.bbar{background:rgba(255,251,250,.985)}
+.layers-legend div,.ll-txt{background:rgba(255,253,249,.95)}
+.shop-exit{background:rgba(24,9,16,.5)}.sn-now{background:rgba(24,9,16,.78)}.shop-stations{background:rgba(24,9,16,.72)}.shop-walk button{background:rgba(24,9,16,.66)}.shop-hint{background:rgba(20,8,14,.62)}.shop-skip{background:rgba(20,8,14,.45)}.sl-in{background:rgba(22,8,14,.78)}
 }
 </style>
 </head>
@@ -1275,7 +1282,7 @@ renderCatalog();renderCart();drawB();
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.min.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script>/* בלי WebGL: לא מציגים את הקונדיטוריה */(function(){try{var c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl")))throw 0}catch(e){var s=document.getElementById("shop");s&&s.remove();document.querySelectorAll("[data-shop]").forEach(function(b){b.remove()})}})();</script>
-<script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.min.js?v=1796538303");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
-<script type="module" src="patisserie.min.js?v=1796538303"></script>
+<script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.min.js?v=1796567953");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
+<script type="module" src="patisserie.min.js?v=1796567953"></script>
 </body>
 </html>
