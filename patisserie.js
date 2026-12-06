@@ -39,7 +39,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = .85;
 renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; // the shop doesn't move: bake shadows, refresh only when needed
 const refreshShadows = () => { renderer.shadowMap.needsUpdate = true; };
-renderer.shadowMap.type = mobile ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 host.appendChild(renderer.domElement);
 const ANISO = renderer.capabilities.getMaxAnisotropy();
 RectAreaLightUniformsLib.init();
@@ -610,7 +610,7 @@ function sheetCake(p, w, d, colA = 0xf08fb0, colB = 0x6fd36a) {
 function photoMat(src, crop = [0, 0, 1, 1], o = {}) {
   return memo("ph|" + src + crop.join() + (o.r ?? "") + (o.cc ?? ""), () => {
     const m = M({ color: 0xffffff, roughness: o.r ?? .42, clearcoat: o.cc ?? .25, clearcoatRoughness: .25 });
-    loadImg(thumb(src)).then(im => {
+    loadImg(mini(src)).then(im => im || loadImg(thumb(src))).then(im => { // 480px copy is plenty for a 3D texture (≈4× smaller download)
       if (!im) return;
       const sx = im.width * crop[0], sy = im.height * crop[1], sw = im.width * (crop[2] - crop[0]), sh = im.height * (crop[3] - crop[1]);
       const c = document.createElement("canvas"); c.width = Math.round(sw); c.height = Math.round(sh);
@@ -1091,7 +1091,7 @@ function pendant(z, mode) {
   add(g, memo("bulb", () => new THREE.SphereGeometry(.055, 20, 14)), mat.bulb, 0, -.83, 0, { cast: false });
   if (mode) {
     const s = new THREE.SpotLight(0xffd9ac, 30, 8, 1.05, .75, 2); s.position.set(0, -.84, 0); s.target.position.set(0, -3, 0); g.add(s, s.target);
-    if (mode === 2) { s.castShadow = true; s.shadow.mapSize.setScalar(mobile ? 512 : 1024); s.shadow.bias = -.0004; s.shadow.normalBias = .02; s.shadow.radius = 4; }
+    if (mode === 2) { s.castShadow = true; s.shadow.mapSize.setScalar(1024); s.shadow.bias = -.0004; s.shadow.normalBias = .02; s.shadow.radius = 4; }
   }
   world.add(g);
 }
@@ -1565,7 +1565,7 @@ buildRoom();
 scene.add(new THREE.HemisphereLight(0xe8eef8, 0xd9c6bd, .55));
 { // the sun, shining in through the big window: real light patches with mullion shadows on the floor
   const sun = new THREE.DirectionalLight(0xfff0d8, 3.8); sun.target.position.set(-.3, 0, 4.4); sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 12);
-  sun.castShadow = true; sun.shadow.mapSize.setScalar(mobile ? 1024 : 2048); const c = sun.shadow.camera; c.left = -6; c.right = 6; c.top = 6; c.bottom = -6; c.near = 1; c.far = 26; sun.shadow.bias = -.0005; sun.shadow.normalBias = .03; sun.shadow.radius = 3;
+  sun.castShadow = true; sun.shadow.mapSize.setScalar(2048); const c = sun.shadow.camera; c.left = -6; c.right = 6; c.top = 6; c.bottom = -6; c.near = 1; c.far = 26; sun.shadow.bias = -.0005; sun.shadow.normalBias = .03; sun.shadow.radius = 3;
   world.add(sun, sun.target);
 }
 vitrine();
@@ -1842,7 +1842,7 @@ function frame(now) {
   if (intro) {
     if (introT < 0) introT = 0;
     introT += shop.classList.contains("poster") ? 0 : dt * (still() ? 10 : 1);
-    const T = 2.6, k = ease(Math.min(1, introT / T));
+    const T = 2.0, k = ease(Math.min(1, introT / T));
     goal.x = 0; goal.z = 8.6 + (STATIONS[0].z - 8.6) * k; goal.yaw = Math.sin(k * Math.PI) * .06; goal.pitch = .02 - k * .06;
     const dk = ease(Math.min(1, Math.max(0, (introT - .1) / 1.1)));
     doorL.rotation.y = -dk * 1.45; doorR.rotation.y = dk * 1.45; if (dk > 0 && dk < 1) refreshShadows();
@@ -1893,6 +1893,7 @@ async function start() {
   lap("compile"); bakeEnv(); tuneMaterials(); refreshShadows(); lap("env");
   loadBar.style.transform = "scaleX(1)";
   built = true; window.__shopBuildMs = Math.round(performance.now() - t0);
+  dispatchEvent(new Event("osh-shop-ready"));
   setTimeout(() => loadEl.classList.add("done"), 120);
 }
 let readyP = null; const ensure = () => readyP || (readyP = start());

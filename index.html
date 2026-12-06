@@ -10,8 +10,8 @@
 <meta property="og:description" content="עוגות מעוצבות, מארזים וקינוחים בעבודת יד · כשר · איסוף מראשון לציון מזרח · הזמנה בווטסאפ">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<link rel="modulepreload" href="patisserie.min.js?v=1796537550">
-<link rel="modulepreload" href="shared-B5A5D7WH.js">
+<link rel="modulepreload" href="patisserie.min.js?v=1796538303">
+<link rel="modulepreload" href="shared-GHODGWDK.js">
 <meta property="og:image" content="https://osher-sweets.vercel.app/og-image.jpg?v=2">
 <meta property="og:url" content="https://osher-sweets.vercel.app/">
 <link rel="canonical" href="https://osher-sweets.vercel.app/">
@@ -1032,7 +1032,11 @@ function boxSVG(a){
   <path d="M44 30l120-6 6 26-120 6z" fill="#F3E9DB" stroke="#E4D6C8" transform="rotate(-8 100 40)"/><path d="M98 20v34" stroke="${a.ribbon}" stroke-width="6" transform="rotate(-8 100 40)"/><path d="M98 38c-14-12-26-4-14 2s14-2 14-2 14 10 26 2-12-14-26-2z" fill="${a.ribbon}" transform="rotate(-8 100 40)"/></svg>`;
 }
 const thumb = s => s.replace("images/","images/thumbs/");
-const imgOf = p => p.img ? `<img src="${thumb(p.img)}" alt="${p.name}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:""}>` : art(p.art);
+/* while the 3D shop is loading on top, the site's photos wait (they would compete with it for the phone's bandwidth) */
+let imgsOK=false;const srcAttr=u=>(!imgsOK&&document.getElementById("shop")?.classList.contains("on"))?`data-hold="${u}"`:`src="${u}"`;
+function releaseImgs(){if(imgsOK)return;imgsOK=true;document.querySelectorAll("img[data-hold]").forEach(i=>{i.src=i.dataset.hold;i.removeAttribute("data-hold")});}
+addEventListener("osh-shop-ready",()=>setTimeout(releaseImgs,2500));addEventListener("osh-shop-closed",releaseImgs);setTimeout(releaseImgs,20000);
+const imgOf = p => p.img ? `<img ${srcAttr(thumb(p.img))} alt="${p.name}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:""}>` : art(p.art);
 
 /* --- catalog --- */
 const ORDER = ["designed","cakes","gan","packages","personal","cookies","cupcakes"];
@@ -1057,7 +1061,7 @@ function renderCatalog(){
   $("#catSections").innerHTML=cs.map(c=>{const list=PRODUCTS.filter(p=>p.cat===c.id);
     return `<div class="cat-sec" id="cat-${c.id}" data-cat="${c.id}"><div class="cat-head"><span class="ic">${icon(c)}</span><div><h3>${c.name}</h3><p>${TAGLINE[c.id]||""}</p></div><span class="cnt">${list.length} מוצרים</span></div><div class="products">${list.map(cardHTML).join("")}</div></div>`}).join("");
   $("#mdCats").innerHTML=cs.map(c=>{const f=PRODUCTS.find(p=>p.cat===c.id&&p.img)||PRODUCTS.find(p=>p.cat===c.id);
-    return `<a href="#cat-${c.id}" data-go="${c.id}"><span class="th">${imgOf(f)}</span><span><b>${c.name}</b><small>${countOf(c.id)} מוצרים</small></span><i>‹</i></a>`}).join("");
+    return `<a href="#cat-${c.id}" data-go="${c.id}"><span class="th">${f&&f.img?`<img data-src="${f.img.replace("images/","images/mini/")}" alt="">`:imgOf(f)}</span><span><b>${c.name}</b><small>${countOf(c.id)} מוצרים</small></span><i>‹</i></a>`}).join("");
   renderGallery(); spy();
 }
 function goCat(id){
@@ -1081,7 +1085,7 @@ function spy(){
 let GAL=[];
 function renderGallery(){
   GAL=[]; PRODUCTS.forEach(p=>(p.gallery||(p.img?[p.img]:[])).forEach(src=>GAL.push({src,cap:p.name,pid:p.id})));
-  $("#masonry").innerHTML=GAL.map((g,i)=>`<button class="mi" data-gi="${i}"><img src="${thumb(g.src)}" alt="${g.cap}" loading="lazy"><span>${g.cap}</span></button>`).join("");
+  $("#masonry").innerHTML=GAL.map((g,i)=>`<button class="mi" data-gi="${i}"><img ${srcAttr(thumb(g.src))} alt="${g.cap}" loading="lazy"><span>${g.cap}</span></button>`).join("");
 }
 $("#masonry").addEventListener("click",e=>{const b=e.target.closest("[data-gi]"); if(b) openLB(GAL,+b.dataset.gi);});
 let LB=[],LBi=0,swiped=false,sx=null;
@@ -1104,7 +1108,7 @@ $("#lb").addEventListener("click",e=>{
 });
 
 /* --- menu + search --- */
-function openMenu(){closeAll();markOv();$("#overlay").classList.add("on");$("#menuDrawer").classList.add("on");}
+function openMenu(){closeAll();markOv();document.querySelectorAll("#mdCats img[data-src]").forEach(i=>{i.src=i.dataset.src;i.removeAttribute("data-src")});/* menu pictures load only when the menu opens: the off-screen drawer used to pull ~900KB on page load */$("#overlay").classList.add("on");$("#menuDrawer").classList.add("on");}
 $("#burger").onclick=openMenu; $("#bbMenu").onclick=openMenu;
 $$("[data-close-menu]").forEach(a=>a.addEventListener("click",()=>closeAll()));
 ["#hdrSearch","#cbSearch","#mdSearch","#bbSearch"].forEach(id=>$(id).onclick=()=>openSearch());
@@ -1267,7 +1271,7 @@ renderCatalog();renderCart();drawB();
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.min.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script>/* בלי WebGL: לא מציגים את הקונדיטוריה */(function(){try{var c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl")))throw 0}catch(e){var s=document.getElementById("shop");s&&s.remove();document.querySelectorAll("[data-shop]").forEach(function(b){b.remove()})}})();</script>
-<script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.min.js?v=1796537550");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
-<script type="module" src="patisserie.min.js?v=1796537550"></script>
+<script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.min.js?v=1796538303");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
+<script type="module" src="patisserie.min.js?v=1796538303"></script>
 </body>
 </html>
