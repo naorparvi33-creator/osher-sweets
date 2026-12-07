@@ -9,7 +9,7 @@
 <meta property="og:description" content="עוגות מעוצבות, מארזים וקינוחים בעבודת יד · כשר · איסוף מראשון לציון מזרח · הזמנה בווטסאפ">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<link rel="modulepreload" href="patisserie.min.js?v=1796567953">
+<link rel="modulepreload" href="patisserie.min.js?v=1796678818">
 <link rel="modulepreload" href="shared-GHODGWDK.js">
 <meta property="og:image" content="https://osher-sweets.vercel.app/share.jpg">
 <meta property="og:image:secure_url" content="https://osher-sweets.vercel.app/share.jpg">
@@ -339,6 +339,7 @@ textarea.in{min-height:84px;resize:vertical}
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
 .portrait{aspect-ratio:4/5;border-radius:200px 200px 26px 26px;background:linear-gradient(160deg,#F6E1DC,var(--ivory));border:1px solid var(--line);position:relative;display:grid;place-items:center;overflow:hidden}
 .portrait::after{content:"";position:absolute;inset:14px;border-radius:190px 190px 18px 18px;border:1px solid rgba(180,138,82,.45);pointer-events:none}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .portrait .ph{text-align:center;color:var(--muted);font-size:.95rem}
 .portrait .ph svg{width:70px;margin:0 auto 10px;opacity:.5}
 .about h2{margin:8px 0 20px}
@@ -760,7 +761,7 @@ header.scrolled{background:rgba(252,243,242,.97)}.catbar{background:rgba(252,243
 <!-- ABOUT -->
 <section class="sec" id="about" style="padding-top:0">
   <div class="wrap about">
-    <div class="portrait rv"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>כאן תיכנס תמונה של אושרת</div></div>
+    <div class="portrait rv"><img src="images/osheret.jpg" alt="אושרת, בעלת מתוקים של אושר, מחזיקה זר קאפקייקס פרחים שהכינה" width="720" height="900" loading="lazy" decoding="async"></div>
     <div class="rv">
       <div class="eyebrow">Notre histoire</div>
       <h2>נעים להכיר, אני אושרת</h2>
@@ -1283,6 +1284,6 @@ renderCatalog();renderCart();drawB();
 
 <script>/* בלי WebGL: לא מציגים את הקונדיטוריה */(function(){try{var c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl")))throw 0}catch(e){var s=document.getElementById("shop");s&&s.remove();document.querySelectorAll("[data-shop]").forEach(function(b){b.remove()})}})();</script>
 <script type="module">/* העוגה של מסך הבית נטענת רק כשבאמת רואים את האתר (לא מאחורי הקונדיטוריה) */const s=document.getElementById("shop");const go=()=>import("./cake3d.min.js?v=1796567953");if(s&&s.classList.contains("on"))addEventListener("osh-shop-closed",go,{once:true});else go();</script>
-<script type="module" src="patisserie.min.js?v=1796567953"></script>
+<script type="module" src="patisserie.min.js?v=1796678818"></script>
 </body>
 </html>

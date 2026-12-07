@@ -1250,8 +1250,9 @@ function counter() {
     x.strokeStyle = "#c9a46a"; x.lineWidth = 6; x.strokeRect(24, 24, w - 48, h - 48);
     x.fillStyle = "#f1d7a6"; x.textAlign = "center"; x.direction = "rtl"; x.font = "700 84px 'Frank Ruhl Libre', serif"; x.fillText("התפריט", w / 2, 140);
     x.font = "italic 40px 'Cormorant Garamond', serif"; x.fillStyle = "#d9b97f"; x.fillText("Pâtisserie maison", w / 2, 195);
-    x.font = "600 37px 'Assistant', sans-serif"; let y = 280;
-    items.slice(0, 15).forEach(p => { x.fillStyle = "#f6efe6"; x.textAlign = "right"; x.fillText(p.name, w - 80, y); x.textAlign = "left"; x.fillStyle = "#e3c389"; x.direction = "ltr"; x.fillText("₪" + p.price, 80, y); x.direction = "rtl"; x.strokeStyle = "rgba(201,164,106,.25)"; x.lineWidth = 1; x.setLineDash([4, 8]); x.beginPath(); x.moveTo(200, y - 12); x.lineTo(w - 80 - Math.min(480, x.measureText(p.name).width) - 20, y - 12); x.stroke(); x.setLineDash([]); y += 58; });
+    // every priced product fits on the board: spacing and font size shrink with the list
+    const step = Math.min(58, 880 / items.length), fs = Math.round(Math.min(37, step * .74)); x.font = `600 ${fs}px 'Assistant', sans-serif`; let y = 280;
+    items.forEach(p => { x.fillStyle = "#f6efe6"; x.textAlign = "right"; x.fillText(p.name, w - 80, y); x.textAlign = "left"; x.fillStyle = "#e3c389"; x.direction = "ltr"; x.fillText("₪" + p.price, 80, y); x.direction = "rtl"; x.strokeStyle = "rgba(201,164,106,.25)"; x.lineWidth = 1; x.setLineDash([4, 8]); x.beginPath(); x.moveTo(200, y - 12); x.lineTo(w - 80 - Math.min(480, x.measureText(p.name).width) - 20, y - 12); x.stroke(); x.setLineDash([]); y += step; });
   });
   add(g, BOX(.04, 1.32, 1.0), mat.walnut, X1 - .02, 2.05, 2.7);
   add(g, new THREE.PlaneGeometry(.9, 1.2), M({ map: mb, roughness: .9 }), X1 - .045, 2.05, 2.7, { ry: -Math.PI / 2, cast: false });
