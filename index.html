@@ -335,6 +335,15 @@ textarea.in{min-height:84px;resize:vertical}
 .step p{color:var(--muted);font-size:.95rem}
 @media (max-width:760px){.steps{grid-template-columns:1fr}}
 
+/* cake catalog teaser */
+.cakes-cta{padding:10px 0 30px}
+.cc-in{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,34px)}
+.cc-pics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cc-pics img{aspect-ratio:4/5;object-fit:cover;border-radius:14px;width:100%;height:100%}
+.cc-pics img:nth-child(even){transform:translateY(18px)}
+.cc-txt h2{margin:6px 0 12px}
+.cc-txt p{color:var(--cocoa2);margin-bottom:20px}
+@media (max-width:860px){.cc-in{grid-template-columns:1fr;text-align:center}.cc-pics{grid-template-columns:repeat(4,1fr);gap:6px}.cc-pics img{border-radius:10px}.cc-pics img:nth-child(even){transform:translateY(10px)}.cakes-cta{padding:0 0 20px}}
 /* about */
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
 .portrait{aspect-ratio:4/5;border-radius:200px 200px 26px 26px;background:linear-gradient(160deg,#F6E1DC,var(--ivory));border:1px solid var(--line);position:relative;display:grid;place-items:center;overflow:hidden}
@@ -635,6 +644,7 @@ header.scrolled{background:rgba(252,243,242,.97)}.catbar{background:rgba(252,243
     <nav class="menu">
       <a href="#catalog">הקטלוג</a>
       <a href="#" data-shop>הקונדיטוריה בתלת־ממד</a>
+      <a href="cakes.html">קטלוג עוגות</a>
       <a href="#gallery">גלריה</a>
       <a href="#custom">עוגה בעיצוב אישי</a>
       <a href="#how">איך מזמינים</a>
@@ -702,6 +712,21 @@ header.scrolled{background:rgba(252,243,242,.97)}.catbar{background:rgba(252,243
     </div>
   </div>
   <div class="wrap" id="catSections"></div>
+</section>
+
+<!-- CAKE CATALOG TEASER -->
+<section class="cakes-cta" aria-labelledby="ccH">
+  <div class="wrap cc-in rv">
+    <a class="cc-pics" href="cakes.html" tabindex="-1" aria-hidden="true">
+      <img src="cakes/t/42.jpg" alt="" width="600" height="750" loading="lazy"><img src="cakes/t/22.jpg" alt="" width="600" height="750" loading="lazy"><img src="cakes/t/67.jpg" alt="" width="600" height="750" loading="lazy"><img src="cakes/t/12.jpg" alt="" width="600" height="750" loading="lazy">
+    </a>
+    <div class="cc-txt">
+      <div class="eyebrow">Nos gâteaux</div>
+      <h2 id="ccH">קטלוג העוגות</h2>
+      <p>64 עוגות אמיתיות שאושרת הכינה: דמויות לילדים, גיבורי־על, כתרים, גיל שנה, תחביבים ועוגות למבוגרים. בחרו עיצוב ושלחו לאושרת בווטסאפ.</p>
+      <a class="btn btn-dark" href="cakes.html">לקטלוג העוגות</a>
+    </div>
+  </div>
 </section>
 
 <section class="sec gallery-sec" id="gallery">
@@ -800,7 +825,7 @@ header.scrolled{background:rgba(252,243,242,.97)}.catbar{background:rgba(252,243
   <div class="wrap">
     <div class="foot">
       <div><a href="#top" class="logo" style="margin-bottom:14px"><span class="logo-mark"><svg viewBox="0 0 64 64"><use href="#cupcake"/></svg></span><span><b>מתוקים</b><small>של אושר</small></span></a><p>עוגות, מארזים וקינוחים בעבודת יד, באהבה.</p></div>
-      <div><h5>ניווט</h5><a href="#catalog">הקטלוג</a><a href="#gallery">גלריה</a><a href="#custom">עיצוב אישי</a><a href="#how">איך מזמינים</a><a href="#faq">שאלות</a></div>
+      <div><h5>ניווט</h5><a href="#catalog">הקטלוג</a><a href="cakes.html">קטלוג העוגות</a><a href="#gallery">גלריה</a><a href="#custom">עיצוב אישי</a><a href="#how">איך מזמינים</a><a href="#faq">שאלות</a></div>
       <div><h5>יצירת קשר</h5><a class="wa-general" href="#" target="_blank" rel="noopener">ווטסאפ</a><a href="#" id="igLink" target="_blank" rel="noopener">אינסטגרם</a></div>
       <div><h5>איסוף</h5><p id="areaText">איסוף מראשון לציון מזרח</p><p>בתיאום מראש · כשר</p></div>
       <div><h5>מידע</h5><a href="terms.html">תקנון ותנאי שימוש</a><a href="terms.html#cancel">ביטולים והחזרים</a><a href="privacy.html">מדיניות פרטיות ועוגיות</a><a href="#" data-a11y-doc>הצהרת נגישות</a></div>
@@ -823,6 +848,7 @@ header.scrolled{background:rgba(252,243,242,.97)}.catbar{background:rgba(252,243
   <nav class="md-links">
     <a href="#" data-shop>הקונדיטוריה של אושרת בתלת־ממד</a>
     <a href="#catalog" data-close-menu>הקטלוג</a>
+    <a href="cakes.html">קטלוג העוגות</a>
     <a href="#gallery" data-close-menu>גלריה</a>
     <a href="#custom" data-close-menu>עוגה בעיצוב אישי</a>
     <a href="#how" data-close-menu>איך מזמינים</a>

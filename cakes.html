@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קטלוג העוגות | מתוקים של אושר</title>
+<meta name="description" content="קטלוג העוגות המעוצבות של אושרת: עוגות דמויות לילדים, גיבורי־על, כתרים, גיל שנה, תחביבים, מבוגרים ועוגות מלבניות. בוחרים עיצוב ומזמינים בווטסאפ.">
+<link rel="canonical" href="https://osher-sweets.vercel.app/cakes.html">
+<meta property="og:title" content="קטלוג העוגות | מתוקים של אושר">
+<meta property="og:description" content="64 עוגות מעוצבות בעבודת יד. בוחרים עיצוב ומזמינים בווטסאפ.">
+<meta property="og:image" content="https://osher-sweets.vercel.app/share.jpg">
+<meta property="og:url" content="https://osher-sweets.vercel.app/cakes.html">
+<meta property="og:locale" content="he_IL">
+<meta name="theme-color" content="#FCF3F2">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preload" href="fonts/FrankRuhlLibre-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --cream:#FCF3F2; --ivory:#F7E4E4; --paper:#FFFBFA;
+  --cocoa:#5C1F33; --cocoa2:#7B2D42; --ink:#2E1C18; --muted:#8A6A70;
+  --rose:#E8A6B4; --gold:#B8935A; --gold2:#D9B97F;
+  --line:rgba(92,31,51,.12);
+  --serif:"Frank Ruhl Libre", serif; --sans:"Assistant", system-ui, sans-serif; --latin:"Cormorant Garamond", serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--cocoa);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(252,243,242,.97);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--cocoa2)}
+.logo img{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold)}
+.logo b{font-family:var(--serif);font-weight:700;font-size:1.3rem;line-height:1;display:block}
+.logo small{display:block;color:var(--gold);font-size:.78rem;letter-spacing:.14em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.95rem;white-space:nowrap;transition:background .25s,transform .25s}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-dark{background:var(--ink);color:#FBF3E8}
+.btn-dark:hover{background:var(--cocoa2)}
+.btn-line{border:1px solid var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#FBF3E8}
+
+/* intro */
+.intro{text-align:center;padding:46px 0 26px}
+.eyebrow{font-family:var(--latin);font-style:italic;color:var(--gold);font-size:1.15rem;letter-spacing:.04em}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,8vw,4rem);line-height:1.05;margin:6px 0 10px}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:4px 0 14px;font-size:.9rem}
+.orn::before,.orn::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+.intro p{color:var(--muted);max-width:560px;margin:0 auto}
+.intro .count{display:inline-block;margin-top:16px;font-size:.9rem;color:var(--cocoa2);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 14px}
+
+/* category bar */
+.cats{position:sticky;top:68px;z-index:20;background:rgba(252,243,242,.97);border-bottom:1px solid var(--line)}
+.cats nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;max-width:1240px;margin:auto}
+.cats nav::-webkit-scrollbar{display:none}
+.cats a{flex:none;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:.95rem;font-weight:600;color:var(--cocoa2);transition:background .25s,color .25s,border-color .25s}
+.cats a span{font-weight:400;color:var(--muted);margin-inline-start:4px;font-size:.85rem}
+.cats a.on{background:var(--ink);border-color:var(--ink);color:#FBF3E8}
+.cats a.on span{color:var(--gold2)}
+
+/* sections */
+.cat{padding:40px 0 10px;scroll-margin-top:130px}
+.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.cat-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.1}
+.cat-head p{color:var(--muted);font-size:.95rem;margin-top:4px}
+.cat-head .n{font-family:var(--latin);font-style:italic;color:var(--gold);font-size:1.1rem;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media (min-width:1050px){.grid{grid-template-columns:repeat(4,1fr);gap:22px}}
+.card{position:relative;display:block;width:100%;text-align:right;border-radius:18px;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 34px -26px rgba(92,31,51,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(92,31,51,.6)}
+.card .ph{aspect-ratio:4/5;background:var(--ivory);overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.035)}
+.card .cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 12px}
+.card .cap b{font-weight:600;font-size:.95rem;line-height:1.3;color:var(--ink)}
+.card .cap i{font-style:normal;font-size:.78rem;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:420px){.card .cap{padding:8px 10px 10px}.card .cap b{font-size:.88rem}}
+
+/* closing */
+.cta{margin:60px auto 0;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:36px 22px;max-width:760px}
+.cta h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,5vw,2.2rem);margin-bottom:8px}
+.cta p{color:var(--muted);max-width:520px;margin:0 auto 20px}
+.cta .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:22px 16px calc(30px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:.9rem}
+footer a{margin:0 6px;color:var(--cocoa2)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(28,16,14,.94);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.lb.on{opacity:1;visibility:visible;transition:opacity .25s}
+.lb-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 6px;color:#F3E6DA}
+.lb-top small{font-size:.85rem;color:var(--gold2);font-variant-numeric:tabular-nums}
+.lb-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.3rem;background:rgba(255,255,255,.08)}
+.lb-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:0 10px;touch-action:pan-y}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;user-select:none;-webkit-user-drag:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.lb-nav svg{width:22px;height:22px}
+.lb-prev{right:12px}.lb-next{left:12px}
+@media (max-width:700px){.lb-nav{display:none}}
+.lb-bot{padding:12px 16px calc(16px + env(safe-area-inset-bottom));text-align:center;color:#F3E6DA}
+.lb-bot h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;margin-bottom:2px}
+.lb-bot p{font-size:.88rem;color:#CDB9AE;margin-bottom:12px}
+.lb-bot .btn{background:#FBF3E8;color:var(--ink)}
+.lb-bot .btn:hover{background:#fff}
+
+.skip{position:absolute;inset-inline-start:-999px}
+.skip:focus{inset-inline-start:12px;top:12px;z-index:200;background:#fff;padding:8px 14px;border-radius:8px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">דילוג לקטלוג</a>
+<header class="top"><div class="wrap in">
+  <a class="logo" href="/?site=1"><img src="icon-192.png" alt="" width="44" height="44"><span><b>מתוקים</b><small>של אושר</small></span></a>
+  <a class="btn btn-line" href="/?site=1">חזרה לאתר</a>
+</div></header>
+
+<main>
+  <section class="wrap intro">
+    <div class="eyebrow">Nos gâteaux</div>
+    <h1>קטלוג העוגות</h1>
+    <div class="orn">✦</div>
+    <p>עוגות אמיתיות שאושרת הכינה בעבודת יד. בחרו עיצוב שאהבתם, ואושרת תתאים אותו בשבילכם: שם, גיל, צבעים ודמויות.</p>
+    <span class="count" id="count"></span>
+  </section>
+
+  <div class="cats"><nav id="cats" aria-label="סוגי עוגות"></nav></div>
+
+  <div class="wrap" id="list"></div>
+
+  <div class="wrap">
+    <div class="cta">
+      <h2>רוצים עוגה בעיצוב אחר?</h2>
+      <p>ספרו לאושרת על הרעיון שלכם, או שלחו תמונת השראה. המחיר נקבע לפי הגודל והעיצוב, ואושרת תחזור אליכם עם הצעה.</p>
+      <div class="row">
+        <a class="btn btn-dark" id="waGeneral" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>כתבו לאושרת בווטסאפ</a>
+        <a class="btn btn-line" href="/?site=1#custom">עיצוב עוגה באתר</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><a href="/?site=1">דף הבית</a> · <a href="/?site=1#catalog">קטלוג המוצרים</a> · <a href="terms.html">תקנון</a> · <a href="privacy.html">פרטיות</a><br>© מתוקים של אושר · עוגות בהשראת דמויות מוכנות לשימוש פרטי בלבד</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תצוגת עוגה" aria-hidden="true">
+  <div class="lb-top"><small id="lbNo"></small><button class="lb-x" id="lbX" aria-label="סגירה">✕</button></div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="העוגה הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="העוגה הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
+  </div>
+  <div class="lb-bot"><h3 id="lbCap"></h3><p id="lbCat"></p>
+    <a class="btn" id="lbWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>אני רוצה עוגה כזאת</a>
+  </div>
+</div>
+
+<script>
+const WA = "972522305681";
+/* each photo is a real cake Osheret made (sent by her, 7–8.12.2026). f = file number in /cakes */
+const CATS = [
+  {id:"kids", name:"דמויות לילדים", sub:"הדמויות שהילדים אוהבים, עם השם והגיל", items:[
+    ["01","LOL וסוכריות קצפת"],["21","נסיכות דיסני"],["22","מיני מאוס"],["47","מיני מאוס בוורוד"],["48","מיקי מאוס"],["51","ברבי"],
+    ["62","סטיץ' ורודה"],["65","מפרץ ההרפתקאות"],["20","עוגיפלצת"],["45","בובספוג"],["43","סוניק"],["58","בראול סטארס"],
+    ["61","מכוניות"],["02","כדורגל"],["06","חיות הג'ונגל"]]},
+  {id:"heroes", name:"גיבורי־על", sub:"ספיידרמן, האלק, איירון מן והחברים", items:[
+    ["14","ספיידרמן ורשת"],["10","ספיידרמן"],["36","הנוקמים"],["34","האלק"],["09","איירון מן"]]},
+  {id:"crowns", name:"כתרים ועיצוב אלגנטי", sub:"כתרי זהב, פרחים, לבבות ומקרונים", items:[
+    ["42","כתר זהב על שיש"],["07","כתר זהב ושכבות ורוד"],["18","כתר ולב זהב"],["23","כתר ומגילת ברכה"],["41","לב לבן עם כתר"],["55","לב בסגנון וינטג'"],
+    ["16","טפטוף לבן ומקרונים"],["30","כתר ורוד ומקרונים"],["08","מקרונים ונשיקות"],["49","פרחים ונגיעות זהב"],["52","פרפרים"],["44","ספרינקלס צבעוני"]]},
+  {id:"baby", name:"גיל שנה ולידה", sub:"עוגות ראשונות, קאפקייק ענק ומסיבות לידה", items:[
+    ["12","קאפקייק ענק לגיל שנה"],["26","קאפקייק ענק ורוד"],["57","בייבי בוס"],["31","חיות לגיל שנה"],["38","בן או בת?"],["15","תכלת ותינוק"]]},
+  {id:"hobby", name:"תחביבים ונוער", sub:"מוזיקה, משחקים, גיוס ומה שאתם הכי אוהבים", items:[
+    ["67","גיטרה ותווים"],["40","מוזיקה וסיום לימודים"],["25","תקליט"],["24","שירה ומיקרופון"],["54","טיקטוק ואיפור"],["11","איפור ואופנה"],
+    ["66","יומני הערפד"],["27","פוקר וקלפים"],["50","ביליארד"],["28","מקדונלד'ס"],["29","גיוס לצבא"],["56","בהצלחה בצבא"]]},
+  {id:"adults", name:"ימי הולדת למבוגרים", sub:"לאבא, לאמא, לבני הזוג ולחברים", items:[
+    ["37","כתר 70 לאבא וסבא"],["59","כתר נחושת 70"],["17","כתר זהב לאבא"],["03","לבבות וסיבות לאהוב"],["39","לבבות ואהבה"],["04","מגילת ברכה וקלעת קצפת"],
+    ["13","לאמא שעושה הכול"],["64","40 בסגנון וינטג'"],["63","וודקה ואנרגיה"],["53","ויסקי לחבר"]]},
+  {id:"square", name:"עוגות מלבניות", sub:"מלבניות לאירוח, למשרד ולמשפחה", items:[
+    ["46","שוקולד ותותים"],["35","שוקולד בוורוד"],["33","שוקולד בכחול"],["32","לוגו מודפס"]]}
+];
+const ALL = []; CATS.forEach(c => c.items.forEach(([f, cap]) => ALL.push({f, cap, cat:c})));
+ALL.forEach((it, i) => it.no = i + 1);
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+
+$("#count").textContent = `${ALL.length} עוגות · ${CATS.length} סוגים`;
+$("#waGeneral").href = waLink("היי אושרת, ראיתי את קטלוג העוגות באתר ואשמח להזמין עוגה בעיצוב אישי.");
+$("#cats").innerHTML = CATS.map(c => `<a href="#${c.id}" data-c="${c.id}">${c.name}<span>${c.items.length}</span></a>`).join("");
+$("#list").innerHTML = CATS.map(c => `<section class="cat" id="${c.id}" aria-labelledby="h-${c.id}">
+  <div class="cat-head"><div><h2 id="h-${c.id}">${c.name}</h2><p>${c.sub}</p></div><span class="n">${c.items.length} עוגות</span></div>
+  <div class="grid">${ALL.filter(it => it.cat === c).map(it => `<button class="card" type="button" data-i="${it.no - 1}" aria-label="${esc(it.cap)}, עוגה מספר ${it.no}. פתיחה בגדול">
+    <div class="ph"><img src="cakes/t/${it.f}.jpg" alt="עוגה: ${esc(it.cap)}" width="600" height="750" loading="${it.no <= 4 ? "eager" : "lazy"}" decoding="async"></div>
+    <div class="cap"><b>${esc(it.cap)}</b><i>מס' ${it.no}</i></div></button>`).join("")}</div></section>`).join("");
+
+/* highlight the category in view and keep its chip visible */
+const chips = [...document.querySelectorAll("#cats a")];
+let curC = "";
+const setChip = id => { if (id === curC) return; curC = id; chips.forEach(a => { const on = a.dataset.c === id; a.classList.toggle("on", on); if (on) a.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"}); }); };
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setChip(e.target.id); }), {rootMargin:"-140px 0px -60% 0px"});
+document.querySelectorAll(".cat").forEach(s => io.observe(s));
+
+/* lightbox: tap to open, swipe / arrows to move, back button closes */
+const lb = $("#lb"), img = $("#lbImg"); let cur = 0, open = false, lastFocus = null;
+function show(i) {
+  cur = (i + ALL.length) % ALL.length; const it = ALL[cur];
+  img.src = `cakes/${it.f}.jpg`; img.alt = `עוגה: ${it.cap}`;
+  $("#lbCap").textContent = it.cap; $("#lbCat").textContent = it.cat.name; $("#lbNo").textContent = `עוגה מס' ${it.no} מתוך ${ALL.length}`;
+  $("#lbWa").href = waLink(`היי אושרת, ראיתי בקטלוג העוגות באתר את עוגה מס' ${it.no} ("${it.cap}") ואשמח להזמין עוגה בסגנון הזה.`);
+  [cur - 1, cur + 1].forEach(j => { const n = ALL[(j + ALL.length) % ALL.length]; new Image().src = `cakes/${n.f}.jpg`; });
+}
+function openLB(i) { lastFocus = document.activeElement; show(i); lb.classList.add("on"); lb.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; if (!open) { history.pushState({lb:1}, ""); open = true; } $("#lbX").focus(); }
+function closeLB(fromPop) { if (!open) return; open = false; lb.classList.remove("on"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; if (!fromPop) history.back(); if (lastFocus) lastFocus.focus({preventScroll:true}); }
+$("#list").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openLB(+c.dataset.i); });
+$("#lbX").onclick = () => closeLB();
+$("#lbPrev").onclick = () => show(cur - 1);
+$("#lbNext").onclick = () => show(cur + 1);
+lb.addEventListener("click", e => { if (e.target === lb || e.target.id === "lbStage") closeLB(); });
+addEventListener("popstate", () => closeLB(true));
+addEventListener("keydown", e => { if (!open) return; if (e.key === "Escape") closeLB(); else if (e.key === "ArrowLeft") show(cur + 1); else if (e.key === "ArrowRight") show(cur - 1); });
+let sx = 0, sy = 0;
+$("#lbStage").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+$("#lbStage").addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx > 0 ? 1 : -1)); }, {passive:true});
+</script>
+</body>
+</html>
