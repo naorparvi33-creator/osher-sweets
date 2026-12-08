@@ -336,14 +336,14 @@ textarea.in{min-height:84px;resize:vertical}
 @media (max-width:760px){.steps{grid-template-columns:1fr}}
 
 /* cake catalog teaser */
-.cakes-cta{padding:10px 0 30px}
+.cakes-cta{padding:clamp(40px,7vw,80px) 0 0}
 .cc-in{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,34px)}
 .cc-pics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .cc-pics img{aspect-ratio:4/5;object-fit:cover;border-radius:14px;width:100%;height:100%}
 .cc-pics img:nth-child(even){transform:translateY(18px)}
 .cc-txt h2{margin:6px 0 12px}
 .cc-txt p{color:var(--cocoa2);margin-bottom:20px}
-@media (max-width:860px){.cc-in{grid-template-columns:1fr;text-align:center}.cc-pics{grid-template-columns:repeat(4,1fr);gap:6px}.cc-pics img{border-radius:10px}.cc-pics img:nth-child(even){transform:translateY(10px)}.cakes-cta{padding:0 0 20px}}
+@media (max-width:860px){.cc-in{grid-template-columns:1fr;text-align:center}.cc-pics{grid-template-columns:repeat(4,1fr);gap:6px}.cc-pics img{border-radius:10px}.cc-pics img:nth-child(even){transform:translateY(10px)}.cakes-cta{padding:36px 0 0}}
 /* about */
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
 .portrait{aspect-ratio:4/5;border-radius:200px 200px 26px 26px;background:linear-gradient(160deg,#F6E1DC,var(--ivory));border:1px solid var(--line);position:relative;display:grid;place-items:center;overflow:hidden}
@@ -695,6 +695,21 @@ header.scrolled{background:rgba(252,243,242,.97)}.catbar{background:rgba(252,243
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
 
+<!-- CAKE CATALOG TEASER -->
+<section class="cakes-cta" aria-labelledby="ccH">
+  <div class="wrap cc-in rv">
+    <a class="cc-pics" href="cakes.html" tabindex="-1" aria-hidden="true">
+      <img src="cakes/t/42.jpg" alt="" width="600" height="750" loading="lazy"><img src="cakes/t/22.jpg" alt="" width="600" height="750" loading="lazy"><img src="cakes/t/67.jpg" alt="" width="600" height="750" loading="lazy"><img src="cakes/t/12.jpg" alt="" width="600" height="750" loading="lazy">
+    </a>
+    <div class="cc-txt">
+      <div class="eyebrow">Nos gâteaux</div>
+      <h2 id="ccH">קטלוג העוגות</h2>
+      <p>64 עוגות אמיתיות שאושרת הכינה: דמויות לילדים, גיבורי־על, כתרים, גיל שנה, תחביבים ועוגות למבוגרים. בחרו עיצוב ושלחו לאושרת בווטסאפ.</p>
+      <a class="btn btn-dark" href="cakes.html">לקטלוג העוגות</a>
+    </div>
+  </div>
+</section>
+
 <!-- CATALOG -->
 <section class="sec" id="catalog" style="padding-bottom:40px">
   <div class="wrap">
@@ -712,21 +727,6 @@ header.scrolled{background:rgba(252,243,242,.97)}.catbar{background:rgba(252,243
     </div>
   </div>
   <div class="wrap" id="catSections"></div>
-</section>
-
-<!-- CAKE CATALOG TEASER -->
-<section class="cakes-cta" aria-labelledby="ccH">
-  <div class="wrap cc-in rv">
-    <a class="cc-pics" href="cakes.html" tabindex="-1" aria-hidden="true">
-      <img src="cakes/t/42.jpg" alt="" width="600" height="750" loading="lazy"><img src="cakes/t/22.jpg" alt="" width="600" height="750" loading="lazy"><img src="cakes/t/67.jpg" alt="" width="600" height="750" loading="lazy"><img src="cakes/t/12.jpg" alt="" width="600" height="750" loading="lazy">
-    </a>
-    <div class="cc-txt">
-      <div class="eyebrow">Nos gâteaux</div>
-      <h2 id="ccH">קטלוג העוגות</h2>
-      <p>64 עוגות אמיתיות שאושרת הכינה: דמויות לילדים, גיבורי־על, כתרים, גיל שנה, תחביבים ועוגות למבוגרים. בחרו עיצוב ושלחו לאושרת בווטסאפ.</p>
-      <a class="btn btn-dark" href="cakes.html">לקטלוג העוגות</a>
-    </div>
-  </div>
 </section>
 
 <section class="sec gallery-sec" id="gallery">
